@@ -1,0 +1,14 @@
+{
+  "title": "CSS Minifier",
+  "icon": "🎨",
+  "description": "Minify CSS by removing comments and extra whitespace, with size saved.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste your CSS code.\nPress Minify CSS.\nComments and extra spaces are removed. Text inside quotes is kept as it is.\nCheck the size saved, then copy or download the .css file.\nKeep a copy of your original CSS for future editing.",
+  "html": "<label for=\"inText\">CSS code</label>\n<textarea id=\"inText\" rows=\"10\" class=\"code\" placeholder=\"/* comment */ body { color : red ; }\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Minify CSS</button><button type=\"button\" id=\"copyBtn\" class=\"btn alt\">Copy Result</button><button type=\"button\" id=\"dlBtn\" class=\"btn alt\">Download .css</button></div>\n<label for=\"outText\">Minified CSS</label>\n<textarea id=\"outText\" rows=\"8\" class=\"code\" readonly placeholder=\"Minified CSS will appear here\"></textarea>",
+  "css": "",
+  "js": "\nfunction copyOut(id){var v=$(id).value;if(!v){msg('Nothing to copy yet. Run the tool first.',true);return;}\nif(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){msg('Copied to clipboard.');},function(){$(id).select();msg('Press Ctrl+C to copy.');});}\nelse{$(id).select();msg('Press Ctrl+C to copy.');}}\n\nvar lastCss='';\nfunction minifyCss(src){var out='',i=0,n=src.length;\nwhile(i<n){var c=src[i];\nif(c==='/'&&src[i+1]==='*'){var end=src.indexOf('*/',i+2);i=end===-1?n:end+2;continue;}\nif(c==='\"'||c===\"'\"){var q=c;out+=c;i++;while(i<n){out+=src[i];if(src[i]==='\\\\'){if(i+1<n)out+=src[++i];}else if(src[i]===q){i++;break;}i++;}continue;}\nout+=c;i++;}\nvar strs=[];out=out.replace(/\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'/g,function(m){strs.push(m);return '\\u0001'+(strs.length-1)+'\\u0001';});\nout=out.replace(/\\s+/g,' ');\nout=out.replace(/\\s*([{}:;,>~])\\s*/g,'$1');\nout=out.replace(/;}/g,'}');\nout=out.replace(/\\(\\s+/g,'(').replace(/\\s+\\)/g,')');\nout=out.trim().replace(/\\u0001(\\d+)\\u0001/g,function(m,i){return strs[+i];});\nreturn out;}\nrun('go',function(){var s=$('inText').value;if(!s.trim())throw Error('Paste CSS code first.');\nlastCss=minifyCss(s);$('outText').value=lastCss;\nvar before=new Blob([s]).size,after=new Blob([lastCss]).size;\nvar saved=before?Math.max(0,Math.round((1-after/before)*1000)/10):0;\nstats($('out'),[['Before',before+' bytes'],['After',after+' bytes'],['Saved',saved+'%']]);\nmsg('Minified. Strings inside quotes were kept unchanged.');});\n$('copyBtn').addEventListener('click',function(){copyOut('outText');});\n$('dlBtn').addEventListener('click',function(){if(!lastCss){msg('Press Minify CSS first.',true);return;}\ndownload(new Blob([lastCss],{type:'text/css'}),'style.min.css','Download .css');});\n"
+}

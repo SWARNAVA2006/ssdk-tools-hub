@@ -1,0 +1,14 @@
+{
+  "title": "Pomodoro Timer",
+  "icon": "🍅",
+  "description": "Focus timer with work and break cycles and a gentle beep.",
+  "category": "Utility Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Set work minutes and break minutes (classic Pomodoro is 25 and 5).\nPress Start and focus until the beep.\nTake the break, then the next work cycle begins.\nPause or Reset any time. Completed cycles are counted.",
+  "html": "<label for=\"workMin\">Work (minutes)</label>\n<input id=\"workMin\" type=\"number\" min=\"1\" max=\"180\" step=\"1\" value=\"25\">\n<label for=\"breakMin\">Break (minutes)</label>\n<input id=\"breakMin\" type=\"number\" min=\"1\" max=\"60\" step=\"1\" value=\"5\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Start</button><button type=\"button\" id=\"pauseBtn\" class=\"btn\">Pause</button><button type=\"button\" id=\"resetBtn\" class=\"btn\">Reset</button></div>",
+  "css": "",
+  "js": "var timer=null, remain=0, phase='Work', cycles=0, running=false;\nfunction fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}\nfunction show(){stats($('out'),[['Phase',phase],['Time left',fmt(Math.max(0,remain))],['Completed work cycles',String(cycles)]]);}\nfunction beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.15;o.start();o.stop(ctx.currentTime+0.6);}catch(e){}}\nfunction readMins(){var w=Number($('workMin').value),b=Number($('breakMin').value);\nif(!isFinite(w)||w<1||w>180)throw Error('Work minutes must be between 1 and 180.');\nif(!isFinite(b)||b<1||b>60)throw Error('Break minutes must be between 1 and 60.');\nreturn[w,b];}\nfunction tick(){remain--;if(remain<0){beep();var mins=readMins();\nif(phase==='Work'){cycles++;phase='Break';remain=Math.round(mins[1]*60);msg('Work done. Take a break.');}\nelse{phase='Work';remain=Math.round(mins[0]*60);msg('Break over. Back to work.');}}\nshow();}\nrun('go',function(){if(running){msg('Timer is already running.');return;}\nvar mins=readMins();\nif(remain<=0){phase='Work';remain=Math.round(mins[0]*60);}\nrunning=true;show();msg(phase+' started.');\ntimer=setInterval(tick,1000);});\n$('pauseBtn').addEventListener('click',function(){if(timer)clearInterval(timer);timer=null;running=false;msg('Paused at '+fmt(Math.max(0,remain))+'.');});\n$('resetBtn').addEventListener('click',function(){if(timer)clearInterval(timer);timer=null;running=false;remain=0;phase='Work';cycles=0;show();msg('Timer reset.');});\nshow();"
+}

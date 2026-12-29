@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - SSDK Tools Hub</title><meta name="description" content="Contact SSDK Tools Hub."><link rel="canonical" href="https://ssdk-tools-hub.pages.dev/pages/contact">
+<link rel="icon" href="../assets/images/favicon.ico"><link rel="stylesheet" href="../assets/css/site.css"><script src="../assets/js/theme.js"></script></head>
+<body class="site"><main><h1>Contact</h1><p>Report a problem or suggest a tool.</p><div id="contactBox"></div></main>
+<script src="../assets/js/tools-data.js"></script><script src="../assets/js/ssdk-header.js"></script><script src="../assets/js/ssdk-footer.js"></script><script src="../assets/js/site-config.js"></script><script>
+(function(){var c=window.SITE_CONFIG,box=document.getElementById('contactBox');
+if(c.contactEmail){var p=document.createElement('p'),a=document.createElement('a');a.href='mailto:'+c.contactEmail;a.textContent=c.contactEmail;p.append('Email: ',a);box.appendChild(p)}
+if(!c.web3formsKey){if(!c.contactEmail)box.innerHTML='<p>The contact form will be available soon.</p>';return}
+box.insertAdjacentHTML('beforeend','<form class="form-s" id="cf"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="6" placeholder="Your message" required></textarea><input type="checkbox" name="botcheck" style="display:none" tabindex="-1"><button>Send message</button><p id="st" role="status"></p></form>');
+var f=document.getElementById('cf'),s=document.getElementById('st');
+f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);d.append('access_key',c.web3formsKey);s.textContent='Sending...';
+fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;f.reset();s.textContent='Thanks! Your message has been sent.'}).catch(function(){s.textContent='Could not send. Please try again later.'})}})();
+</script></body></html>

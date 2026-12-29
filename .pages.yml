@@ -1,0 +1,88 @@
+# Admin panel settings for Pages CMS (https://app.pagescms.org)
+content:
+  - name: tools
+    label: Tools
+    type: collection
+    path: content/tools
+    filename: '{primary}.json'
+    format: json
+    view:
+      primary: title
+      fields: [title, category, show_home, hidden]
+      search: [title, category]
+    fields:
+      - name: title
+        label: Tool name
+        type: string
+        required: true
+        description: English name, for example "Discount Calculator". The page address is made from the file name.
+      - name: icon
+        label: Icon (one emoji)
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: string
+        required: true
+        description: One line, shown on the tool card.
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - "Smart Tools"
+            - "Image Tools"
+            - "PDF Tools"
+            - "Text Tools"
+            - "File Tools"
+            - "Developer Tools"
+            - "Web Tools"
+            - "SEO Tools"
+            - "Social Media Tools"
+            - "Security Tools"
+            - "Color Tools"
+            - "Finance Tools"
+            - "Medical & Laboratory Tools"
+            - "Health Calculators"
+            - "Utility Tools"
+      - name: subcategory
+        label: Sub-category (optional)
+        type: string
+        description: Type an existing heading exactly, or a new one. Empty means "More Tools". Ignored if the category has no sub-categories.
+      - name: show_home
+        label: Show on home page (Popular tools)
+        type: boolean
+        default: false
+      - name: home_order
+        label: Home page position (optional)
+        type: number
+        description: 1 means first. Empty means at the end.
+      - name: hidden
+        label: Hide this tool (draft)
+        type: boolean
+        default: false
+        description: While this is on, the tool is not on the website.
+      - name: howto
+        label: How to use (one step per line)
+        type: text
+      - name: html
+        label: Tool HTML
+        type: code
+        required: true
+        options:
+          format: html
+        description: Only the inputs, buttons and result area. No html, head, body or script tags.
+      - name: css
+        label: Tool CSS (optional)
+        type: text
+      - name: js
+        label: Tool JavaScript
+        type: code
+        options:
+          format: javascript
+        description: Without script tags. Only paste code that you trust.
+
+settings:
+  content:
+    merge: true

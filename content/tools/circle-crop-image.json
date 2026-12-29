@@ -1,0 +1,14 @@
+{
+  "title": "Circle Crop Image",
+  "icon": "⭕",
+  "description": "Crop a picture into a circle with a transparent background.",
+  "category": "Image Tools",
+  "subcategory": "Photos for Forms",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Choose an image from your device. The middle square of the picture is used.\nPick the background outside the circle: transparent, white or black.\nPress Crop to Circle.\nDownload the PNG, good for profile pictures.\nYour image stays in your browser and is never uploaded.",
+  "html": "<label for=\"file\">Image file</label>\n<input id=\"file\" type=\"file\" accept=\"image/*\">\n<label for=\"circleBg\">Background outside the circle</label>\n<select id=\"circleBg\">\n<option value=\"transparent\" selected>Transparent</option>\n<option value=\"#ffffff\">White</option>\n<option value=\"#000000\">Black</option>\n</select>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Crop to Circle</button></div>",
+  "css": "",
+  "js": "async function readImage(inputId) {\n  var input = $(inputId || 'file');\n  var file = input.files && input.files[0];\n  if (!file) throw Error('Choose an image first.');\n  if (file.size > 25 * 1024 * 1024) throw Error('This image is larger than 25 MB. Use a smaller file.');\n  var img = await loadImage(file);\n  return { file: file, img: img };\n}\nfunction baseName(file) { return file.name.replace(/\\.[^.]+$/, ''); }\nfunction showResult(blob, filename, label, statsPairs) {\n  stats($('out'), statsPairs);\n  download(blob, filename, label);\n  var preview = document.createElement('img');\n  preview.alt = 'Result preview';\n  preview.style.cssText = 'max-width:100%;border-radius:12px;margin-top:12px;display:block';\n  preview.src = URL.createObjectURL(blob);\n  $('out').appendChild(preview);\n  msg('Done. Your image was changed only in your browser.');\n}\n\nrun('go', async function () {\n  var r = await readImage();\n  var img = r.img;\n  var side = Math.min(img.naturalWidth, img.naturalHeight);\n  var out = Math.min(side, 1024);\n  var canvas = document.createElement('canvas');\n  canvas.width = out;\n  canvas.height = out;\n  var ctx = canvas.getContext('2d');\n  var bg = $('circleBg').value;\n  if (bg !== 'transparent') {\n    ctx.fillStyle = bg;\n    ctx.fillRect(0, 0, out, out);\n  }\n  ctx.beginPath();\n  ctx.arc(out / 2, out / 2, out / 2, 0, Math.PI * 2);\n  ctx.clip();\n  ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);\n  var blob = await canvasBlob(canvas, canvas.width, canvas.height, 'image/png');\n  showResult(blob, baseName(r.file) + '-circle.png', 'Download circle PNG', [['Size', out + ' x ' + out], ['Background', bg === 'transparent' ? 'Transparent' : (bg === '#ffffff' ? 'White' : 'Black')]]);\n});"
+}

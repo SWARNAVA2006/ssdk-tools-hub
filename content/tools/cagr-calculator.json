@@ -1,0 +1,14 @@
+{
+  "title": "CAGR Calculator",
+  "icon": "📈",
+  "description": "Find the compound annual growth rate between a starting and ending value.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter the initial value.\nEnter the final value.\nEnter the number of years.\nPress Calculate to see the CAGR, total growth and doubling time.",
+  "html": "<label for=\"initial\">Initial value (₹)</label>\n<input id=\"initial\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"100000\">\n<label for=\"final\">Final value (₹)</label>\n<input id=\"final\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"200000\">\n<label for=\"years\">Time period (years)</label>\n<input id=\"years\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"5\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nfunction pct(n){return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}\nfunction num(id,label,min){var t=$(id).value.trim();var v=Number(t);if(t===''||!isFinite(v)||v<min)throw Error('Enter a valid '+label+(min>0?' above 0.':'.'));return v;}\nrun('go', function () {\n  var initial = num('initial','initial value',0.000001);\n  var finalV = num('final','final value',0);\n  var years = num('years','time period in years',0.000001);\n  if (years > 200) throw Error('Enter a time period of 200 years or less.');\n  var cagr = (Math.pow(finalV / initial, 1 / years) - 1) * 100;\n  var growth = finalV - initial;\n  var growthPct = growth / initial * 100;\n  var doubling = cagr > 0 ? (Math.log(2) / Math.log(1 + cagr / 100)) : null;\n  stats($('out'), [\n    ['CAGR (per year)', pct(cagr)],\n    ['Total growth', money(growth)],\n    ['Total growth (%)', pct(growthPct)],\n    ['Doubling time at this rate', doubling === null ? 'Never (no positive growth)' : doubling.toLocaleString('en-IN',{maximumFractionDigits:2}) + ' years']\n  ]);\n  msg('Done. CAGR smooths growth into one yearly rate; real returns vary year to year. This is a calculation only, not financial advice.');\n});"
+}

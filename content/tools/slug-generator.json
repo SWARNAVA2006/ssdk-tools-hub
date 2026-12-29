@@ -1,0 +1,14 @@
+{
+  "title": "Slug Generator",
+  "icon": "🔗",
+  "description": "Turn any title into a clean URL slug for links and blogs.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Type or paste a title.\nChoose separator: hyphen or underscore.\nOptionally remove common words like the, a, and.\nPress Generate, then copy the slug.",
+  "html": "<label for=\"titleIn\">Title</label>\n<input id=\"titleIn\" type=\"text\" placeholder=\"10 Best Ways to Learn Coding!\" maxlength=\"300\">\n<label for=\"sep\">Separator</label>\n<select id=\"sep\"><option value=\"-\" selected>Hyphen (-)</option><option value=\"_\">Underscore (_)</option></select>\n<label class=\"chk\"><input id=\"lower\" type=\"checkbox\" checked> Lowercase</label>\n<label class=\"chk\"><input id=\"stopWords\" type=\"checkbox\"> Remove common words (the, a, and...)</label>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate Slug</button><button type=\"button\" id=\"copyBtn\" class=\"btn\">Copy Slug</button></div>",
+  "css": "",
+  "js": "var slug='';\nvar STOP={the:1,a:1,an:1,and:1,or:1,of:1,to:1,in:1,on:1,for:1,with:1,at:1,by:1,is:1,are:1};\nfunction copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg('Slug copied.');},function(){msg('Copy did not work in this browser.',true);});}else msg('Copy is not supported in this browser.',true);}\nrun('go',function(){var t=$('titleIn').value.trim();\nif(!t)throw Error('Type a title first.');\nvar s=t.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');\nvar words=s.split(/[^A-Za-z0-9]+/).filter(function(w){return w.length>0;});\nif($('stopWords').checked)words=words.filter(function(w){return !STOP[w.toLowerCase()];});\nif(!words.length)throw Error('No usable words found. Try a different title.');\nslug=words.join($('sep').value);\nif($('lower').checked)slug=slug.toLowerCase();\nstats($('out'),[['Slug',slug],['Words',String(words.length)],['Characters',String(slug.length)]]);\nmsg('Slug ready.');});\n$('copyBtn').addEventListener('click',function(){if(!slug){msg('Generate a slug first, then copy it.',true);return;}copyText(slug);});"
+}

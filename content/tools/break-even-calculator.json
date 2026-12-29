@@ -1,0 +1,14 @@
+{
+  "title": "Break-even Calculator",
+  "icon": "⚖️",
+  "description": "Find how many units you must sell to cover your costs.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter your total fixed costs.\nEnter the selling price per unit.\nEnter the variable cost per unit.\nPress Calculate to see the break-even units and revenue.",
+  "html": "<label for=\"fixed\">Fixed costs (₹)</label>\n<input id=\"fixed\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"50000\">\n<label for=\"price\">Selling price per unit (₹)</label>\n<input id=\"price\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"500\">\n<label for=\"variable\">Variable cost per unit (₹)</label>\n<input id=\"variable\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"300\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nfunction pct(n){return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}\nfunction num(id,label,min){var t=$(id).value.trim();var v=Number(t);if(t===''||!isFinite(v)||v<min)throw Error('Enter a valid '+label+(min>0?' above 0.':'.'));return v;}\nrun('go', function () {\n  var fixed = num('fixed','fixed costs',0);\n  var price = num('price','selling price per unit',0.000001);\n  var variable = num('variable','variable cost per unit',0);\n  if (price <= variable) throw Error('Selling price must be higher than the variable cost per unit, otherwise every sale loses money and break-even is impossible.');\n  var contribution = price - variable;\n  var exactUnits = fixed / contribution;\n  var units = Math.ceil(exactUnits);\n  stats($('out'), [\n    ['Break-even units to sell', units.toLocaleString('en-IN')],\n    ['Exact break-even point', exactUnits.toLocaleString('en-IN',{maximumFractionDigits:2}) + ' units'],\n    ['Revenue at break-even', money(units * price)],\n    ['Contribution per unit', money(contribution)],\n    ['Contribution margin', pct(contribution / price * 100)]\n  ]);\n  msg('Done. Selling one unit more than the break-even point starts making a profit, before tax and other costs not entered here. This is a calculation only, not business or financial advice.');\n});"
+}

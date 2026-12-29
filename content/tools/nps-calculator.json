@@ -1,0 +1,14 @@
+{
+  "title": "NPS Calculator",
+  "icon": "🏦",
+  "description": "Estimate your NPS corpus, lump sum and monthly pension at retirement.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter monthly NPS contribution and years.\nEnter expected return.\nChoose annuity percentage (minimum 40%).\nEnter annuity rate to estimate monthly pension.",
+  "html": "<label for=\"monthly\">Monthly contribution (₹)</label>\n<input id=\"monthly\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"5000\">\n<label for=\"yrs\">Years of contribution</label>\n<input id=\"yrs\" type=\"number\" min=\"1\" max=\"50\" step=\"1\" inputmode=\"numeric\" placeholder=\"30\">\n<label for=\"ret\">Expected return (% per year)</label>\n<input id=\"ret\" type=\"number\" min=\"0\" max=\"20\" step=\"any\" inputmode=\"decimal\" value=\"10\">\n<label for=\"annPct\">Annuity purchase (%) - minimum 40</label>\n<input id=\"annPct\" type=\"number\" min=\"40\" max=\"100\" step=\"any\" inputmode=\"decimal\" value=\"40\">\n<label for=\"annRate\">Annuity / pension rate (% per year)</label>\n<input id=\"annRate\" type=\"number\" min=\"0\" max=\"15\" step=\"any\" inputmode=\"decimal\" value=\"7\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go', function () {\n  var m = Number($('monthly').value), yrs = Number($('yrs').value), ret = Number($('ret').value);\n  var annPct = Number($('annPct').value), annRate = Number($('annRate').value);\n  if (!isFinite(m) || m <= 0) throw Error('Enter a monthly contribution above 0.');\n  if (!isFinite(yrs) || yrs < 1 || yrs > 50) throw Error('Enter years from 1 to 50.');\n  if (!isFinite(ret) || ret < 0 || ret > 20) throw Error('Enter expected return from 0 to 20 percent.');\n  if (!isFinite(annPct) || annPct < 40 || annPct > 100) throw Error('Annuity must be at least 40 percent of the corpus.');\n  if (!isFinite(annRate) || annRate < 0 || annRate > 15) throw Error('Enter annuity rate from 0 to 15 percent.');\n  var i = ret / 1200, n = yrs * 12;\n  var corpus = i > 0 ? m * ((Math.pow(1 + i, n) - 1) / i) * (1 + i) : m * n;\n  var annuity = corpus * annPct / 100;\n  var lump = corpus - annuity;\n  stats($('out'), [\n    ['Total invested', money(m * n)],\n    ['Estimated corpus', money(corpus)],\n    ['Lump sum (' + (100 - annPct) + '%)', money(lump)],\n    ['Annuity amount (' + annPct + '%)', money(annuity)],\n    ['Estimated monthly pension', money(annuity * annRate / 1200)]\n  ]);\n  msg('Estimate only. NPS returns are market linked and pension depends on the annuity plan and rate at retirement. This is not financial advice.');\n});"
+}

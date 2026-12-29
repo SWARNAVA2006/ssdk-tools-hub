@@ -1,0 +1,14 @@
+{
+  "title": "Binary to Text Converter",
+  "icon": "🔡",
+  "description": "Convert 8-bit binary code back to readable text.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste binary code made of 0 and 1, in groups of 8 bits.\nSpaces and line breaks between groups are fine.\nPress Convert to Text.\nThe bytes are decoded as UTF-8, so Hindi, Bengali and emoji also work.",
+  "html": "<label for=\"inText\">Binary code</label>\n<textarea id=\"inText\" rows=\"6\" placeholder=\"Example: 01001000 01101001\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Convert to Text</button><button type=\"button\" id=\"copyBtn\" class=\"btn alt\">Copy Result</button></div>\n<label for=\"outText\">Decoded text</label>\n<textarea id=\"outText\" rows=\"5\" readonly placeholder=\"Text will appear here\"></textarea>",
+  "css": "",
+  "js": "\nfunction copyOut(id){var v=$(id).value;if(!v){msg('Nothing to copy yet. Run the tool first.',true);return;}\nif(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){msg('Copied to clipboard.');},function(){$(id).select();msg('Press Ctrl+C to copy.');});}\nelse{$(id).select();msg('Press Ctrl+C to copy.');}}\n\nfunction binaryToText(s){var clean=s.replace(/\\s+/g,'');\nif(!clean)throw Error('Paste binary code first.');\nif(/[^01]/.test(clean))throw Error('Binary code can only contain 0, 1 and spaces. Remove other characters.');\nif(clean.length%8!==0)throw Error('Binary length must be a multiple of 8 bits. You pasted '+clean.length+' bits.');\nvar bytes=new Uint8Array(clean.length/8);\nfor(var i=0;i<bytes.length;i++)bytes[i]=parseInt(clean.substr(i*8,8),2);\ntry{return {text:new TextDecoder('utf-8',{fatal:true}).decode(bytes),bytes:bytes.length};}\ncatch(e){throw Error('These bytes are not valid UTF-8 text. Check the binary code.');}}\nrun('go',function(){var r=binaryToText($('inText').value);$('outText').value=r.text;\nstats($('out'),[['Bytes',r.bytes],['Characters',r.text.length]]);\nmsg('Decoded successfully.');});\n$('copyBtn').addEventListener('click',function(){copyOut('outText');});\n"
+}

@@ -1,0 +1,209 @@
+KI BHABE BABOHAR KORBE
+----------------------
+1. Niche "PROMPT SHURU" theke "PROMPT SHESH" porjonto sob copy koro.
+2. Je kono AI agent-e paste koro.
+3. Prothom 4 ta line ([...] ongsho) nijer tool onujayi puron koro.
+4. AI ja dibe ta admin panel-er ghore alada alada paste koro.
+5. Prothome "Hide this tool" ON rekhe Save kora jay. Tobe hidden tool
+   website-e dekha jay na, tai test korte hole OFF kore publish korte hobe.
+   Tokhon "Show on home page" OFF rekho, nije test koro, thik thakle ON koro.
+
+
+============================ PROMPT SHURU ============================
+
+Build one new tool for my website "SSDK Tools Hub".
+
+TOOL NAME: [for example: Tip Split Calculator]
+WHAT IT SHOULD DO: [describe inputs, calculation or action, and results]
+CATEGORY: [choose one from the list below]
+EXTRA REQUESTS: [optional, or write "none"]
+
+If something important about what the tool should do is unclear, ask me
+before writing code.
+
+## How the website works
+It is a static website. I add tools through an admin form. A build script
+puts my code inside a ready page template. The template ALREADY provides:
+the header, footer, dark/light theme, breadcrumb, icon, title, description,
+"How to use" list, related tools, and (for health categories) a medical
+disclaimer. Do NOT create any of these. Write only the working part of
+the tool.
+
+## Categories (use the exact spelling)
+Smart Tools, Image Tools, PDF Tools, Text Tools, File Tools,
+Developer Tools, Web Tools, SEO Tools, Social Media Tools, Security Tools,
+Color Tools, Finance Tools, Medical & Laboratory Tools,
+Health Calculators, Utility Tools
+
+## What to give me
+Give these fields in this order. Put each code field in its own code block,
+complete, with no "..." and no parts left for me to write.
+
+1. Tool name (English, unique)
+2. Icon (exactly one emoji)
+3. Short description (one short line)
+4. Category
+5. Sub-category (optional; leave empty if unsure)
+6. How to use (plain text, one step per line, no numbers)
+7. Tool HTML
+8. Tool CSS (write "leave empty" if not needed)
+9. Tool JavaScript
+10. Test cases: at least 3 examples with input and expected result,
+    including one wrong input. Show how you got the expected numbers.
+11. Sources: official links for every formula, rate, limit or reference
+    value. Write "not needed" only if there is none.
+12. What you tested, and what you could not test.
+
+## HTML rules
+- Only the inner part. No <!DOCTYPE>, <html>, <head>, <body>, <style> or
+  <script> tags. Never write these tag names inside the HTML field, even in
+  a comment or in example text.
+- Do not add a title or <h1>.
+- No inline event handlers such as onclick="".
+- Every input, select and textarea needs a <label for="its-id">.
+- Use <button type="button">. The main button is:
+  <div class="row"><button type="button" id="go" class="btn">Calculate</button></div>
+  Change the button text to suit the tool.
+- Secondary button: class="btn alt".
+- The template adds <p id="msg" role="status"></p> and
+  <div id="out" aria-live="polite"></div> after your HTML. Do not add them.
+- Do not use these ids: msg, out, themeBtn, shSearchBtn, shMenuBtn,
+  shSearch, shMenu, shInput, shResults, shCats, homeSearch.
+
+## Ready-made CSS classes
+- row: a row of buttons or items
+- btn, btn alt: main and secondary buttons
+- pair: fields side by side that wrap on small screens
+- hint: small help text
+- warn-note: a warning box
+- <label class="chk"><input type="checkbox" id="x"> Text</label>
+Inputs and labels are already styled because they sit inside the tool box.
+
+## CSS rules
+- Usually no CSS is needed.
+- If needed, give only CSS, without <style> tags. Prefix your own class
+  names with a short tool-specific prefix, and do not restyle body, header,
+  footer, .box, .btn or other shared classes.
+- Use these colour variables so both themes work: --s-text, --s-muted,
+  --s-card, --s-card2, --s-line, --s-brand. Do not hard-code text or
+  background colours (user-chosen colours or canvas output are fine).
+- It must work at 320px width with no sideways scrolling.
+
+## JavaScript rules
+- Plain JavaScript without <script> tags. It runs as a normal script, not a
+  module: no import or export statements, no top-level await.
+- The script runs after your HTML is on the page.
+- These helpers already exist. Use them and do NOT declare any of these
+  names again:
+  $(id)                    same as document.getElementById
+  run(buttonId, fn)        runs fn on click. First clears old result and
+                           message, disables the button while working, and
+                           shows the message of any thrown Error. fn may be
+                           async. Inside fn use: throw Error('Clear message')
+  msg(text, isError)       show a message
+  stats($('out'), [['Label', value], ...])   result cards. It REPLACES
+                           everything inside that box
+  el(tag, text, className) create an element (text is set safely)
+  download(blob, filename, label)   adds a download button inside #out
+  copyBtn(id)              needs a textarea or input with that id and a
+                           button with id = id + 'Copy'
+  size(bytes)              readable file size
+  clearOut()               clear result and message
+  stem(filename)           file name without extension
+  loadImage(file)          Promise of an image
+  canvasBlob(img, width, height, mimeType, quality)   Promise of a Blob
+  Also taken: urls, EXT
+- If you do not use run(), call clearOut() yourself when needed.
+- Do not use alert(). Never use eval() or new Function() on user input.
+- Never put user input or file content into innerHTML. Use textContent
+  or el().
+- Check every input: empty, not a number, negative, zero, very large,
+  wrong file type, very large file. Never show NaN, Infinity or undefined.
+- Clear old results when an input changes, if a stale result could mislead.
+
+## Privacy and safety rules
+- Everything must run in the visitor's browser. Never send user input,
+  files or results to any server, including analytics or error logs.
+- No tracking, ads, cookies, external scripts, CDN links, external images
+  or fonts, API keys or secrets. If the tool truly cannot work this way,
+  STOP and tell me why before writing code.
+- These libraries are already on the website. Use one only if needed, by
+  putting this in the JavaScript to load it (never an outside link):
+    ../assets/vendor/pdf-lib.min.js       (global PDFLib)
+    ../assets/vendor/jszip.min.js         (global JSZip)
+    ../assets/vendor/js-yaml.min.js       (global jsyaml)
+    ../assets/vendor/markdown-it.min.js   (global markdownit)
+  Load it by creating a script element with that src and waiting for its
+  onload and onerror inside an async run() function. If you use
+  markdown-it, keep its raw HTML option off. Do not use other libraries.
+- Do not build video or audio downloaders, login forms, payment forms, or
+  anything that collects passwords, OTPs, card details or ID numbers.
+
+## Content rules
+- English only: all visible text, messages and sample values. No other
+  language options.
+- Original design and my own wording. Do not copy another website's
+  branding, layout, text or code. Do not mention other tool websites.
+- No fake user counts, ratings, reviews or client logos.
+- Do not claim features the code does not have.
+
+## Finance, medical and legal tools
+- Verify every formula, tax rate and limit with current official sources.
+  If you cannot browse or cannot verify a value, say so clearly and do not
+  invent it or its link.
+- State the units, the assumptions and the date the values were checked,
+  and show them in the tool.
+- Say that results are estimates.
+- Medical tools: for education only, never a diagnosis or treatment or
+  dose advice. State who the ranges apply to (adult or child, sex, unit),
+  and that lab ranges differ. Never compare a value against a range given
+  in a different unit.
+
+## Check before you answer
+- No JavaScript syntax errors.
+- Every id used in the JavaScript exists in the HTML (or is out or msg).
+- No helper name is declared again.
+- Work out the test cases by hand and compare them with your code.
+- Do not say you tested something unless you really ran it.
+
+============================ PROMPT SHESH ============================
+
+
+ADMIN PANEL-E KOTHAY KI BOSHABE
+-------------------------------
+AI-er uttor            -> Admin panel-er ghor
+1. Tool name           -> Tool name
+2. Icon                -> Icon (one emoji)
+3. Short description   -> Short description
+4. Category            -> Category
+5. Sub-category        -> Sub-category
+6. How to use          -> How to use
+7. Tool HTML           -> Tool HTML
+8. Tool CSS            -> Tool CSS (empty hole khali rakho)
+9. Tool JavaScript     -> Tool JavaScript
+10-12                  -> paste korbe na; test ar check korar jonno
+
+Code block-er upor-niche ``` chinho thakle seta copy korbe na.
+
+
+PUBLISH-ER POR CHECKLIST
+------------------------
+[ ] 10 number-er test case gulo nije chalale ekoi result asche
+[ ] Khali ar bhul input dile porishkar message asche
+[ ] Phone-e pasher dike scroll hoy na
+[ ] Dark ar light duto theme-ei lekha pora jay
+[ ] Finance / medical hole source link nije khule value milieche
+[ ] Kichu bhul hole "Hide this tool" ON kore Save koro
+
+
+BHUL HOLE AI-KE EI LEKHA DAO
+----------------------------
+My tool has a problem. What I entered: [...]. What I expected: [...].
+What happened: [... exact message, or the BUILD STOPPED text].
+Fix it, follow all the earlier rules, and give me the complete changed
+fields again.
+
+NOTE: AI bhul korte pare. "Test korechi" bolleo nije check koro.
+Je code-e onno website-er link ba data pathanor kaaj (fetch,
+XMLHttpRequest, sendBeacon, WebSocket, form action) ache, seta
+na bujhe publish korbe na.
