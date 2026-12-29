@@ -1,0 +1,14 @@
+{
+  "title": "Hashtag Counter",
+  "icon": "#️⃣",
+  "description": "Count and list the hashtags in your caption or post.",
+  "category": "Social Media Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste your caption.\nPress Run to count and list every hashtag.",
+  "html": "<label for=\"txt\">Caption or post text</label>\n<textarea id=\"txt\" rows=\"6\" placeholder=\"Loving this sunset! #travel #nature #travel\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){\n  var v=$('txt').value;\n  if(!v.trim())throw Error('Paste your caption first.');\n  var tags=v.match(/#[\\p{L}\\p{N}_]+/gu)||[];\n  var lower=tags.map(function(t){return t.toLowerCase()});\n  var unique=[...new Set(lower)];\n  var dups=unique.filter(function(t){return lower.filter(function(x){return x===t}).length>1});\n  stats($('out'),[\n    ['Total hashtags',tags.length],\n    ['Unique hashtags',unique.length],\n    ['Duplicates',dups.length?dups.join(', '):'None'],\n    ['Hashtag list',unique.length?unique.join(' '):'No hashtags found']\n  ]);\n  msg(tags.length>30?'Note: Instagram allows up to 30 hashtags per post.':'Done. Counting happens in your browser; nothing is uploaded.');\n});"
+}

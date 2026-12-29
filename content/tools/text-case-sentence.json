@@ -1,0 +1,14 @@
+{
+  "title": "Text Case Converter",
+  "icon": "Aa",
+  "description": "Convert text to sentence case, title case or toggle case.",
+  "category": "Text Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste your text.\nChoose sentence case, title case or toggle case.\nPress Convert, then copy the result.",
+  "html": "<label for=\"textIn\">Your text</label>\n<textarea id=\"textIn\" rows=\"7\" placeholder=\"Paste your text here\"></textarea>\n<label for=\"mode\">Convert to</label>\n<select id=\"mode\"><option value=\"sentence\">Sentence case</option><option value=\"title\">Title Case</option><option value=\"toggle\">tOGGLE cASE</option></select>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Convert</button><button type=\"button\" id=\"copyBtn\" class=\"btn\">Copy Result</button></div>\n<label for=\"resultOut\">Result</label>\n<textarea id=\"resultOut\" rows=\"7\" readonly placeholder=\"Result will appear here\"></textarea>",
+  "css": "",
+  "js": "function copyText(text,label){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg(label+' copied.');},function(){msg('Copy did not work in this browser.',true);});}else msg('Copy is not supported in this browser.',true);}\nrun('go',function(){var text=$('textIn').value;if(!text.trim())throw Error('Paste your text first.');var mode=$('mode').value;var result;\nif(mode==='sentence'){result=text.toLowerCase().replace(/(^\\s*[a-z])|([.!?]\\s+[a-z])/g,function(m){return m.toUpperCase();});}\nelse if(mode==='title'){result=text.toLowerCase().replace(/\\b[a-z]/g,function(m){return m.toUpperCase();});}\nelse{result=text.split('').map(function(c){return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();}).join('');}\n$('resultOut').value=result;stats($('out'),[['Mode',mode],['Characters',String(result.length)],['Words',String(result.trim().split(/\\s+/).length)]]);msg('Done. Text converted.');});\n$('copyBtn').addEventListener('click',function(){if(!$('resultOut').value){msg('Convert first, then copy.',true);return;}copyText($('resultOut').value,'Result');});"
+}

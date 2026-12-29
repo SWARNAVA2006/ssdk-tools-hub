@@ -1,0 +1,14 @@
+{
+  "title": "Regex Match Finder",
+  "icon": "🧪",
+  "description": "Test a regular expression against text and see every match with its position.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Type your regex pattern.\nChoose flags like g, i, m.\nPaste test text and press Test Regex.",
+  "html": "<label for=\"pattern\">Pattern</label>\n<input id=\"pattern\" type=\"text\" placeholder=\"\\\\d+\">\n<label for=\"flags\">Flags</label>\n<input id=\"flags\" type=\"text\" value=\"gi\" placeholder=\"gi\">\n<label for=\"textIn\">Test text</label>\n<textarea id=\"textIn\" rows=\"7\" placeholder=\"Order 123 and order 456\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Test Regex</button><button type=\"button\" id=\"copyBtn\" class=\"btn\">Copy Matches</button></div>\n<label for=\"resultOut\">Matches</label>\n<textarea id=\"resultOut\" rows=\"7\" readonly placeholder=\"Matches will appear here\"></textarea>",
+  "css": "",
+  "js": "function copyText(text,label){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg(label+' copied.');},function(){msg('Copy did not work in this browser.',true);});}else msg('Copy is not supported in this browser.',true);}\nrun('go',function(){var pattern=$('pattern').value;var flags=$('flags').value.trim();var text=$('textIn').value;\nif(!pattern)throw Error('Type a pattern first.');if(!text)throw Error('Paste test text first.');\nif(flags.indexOf('g')===-1)flags+='g';\nvar re;try{re=new RegExp(pattern,flags);}catch(e){throw Error('Invalid pattern: '+e.message);}\nvar lines=[],m,count=0,guard=0;\nwhile((m=re.exec(text))!==null&&guard<1000){guard++;count++;lines.push(count+'. \"'+m[0]+'\" at index '+m.index);\nif(m[0]==='')re.lastIndex++;}\n$('resultOut').value=lines.length?lines.join('\\n'):'No matches found.';\nstats($('out'),[['Matches',String(count)],['Pattern',pattern],['Flags',flags]]);msg(count?('Found '+count+' match'+(count===1?'':'es')+'.'):'No matches found.');});\n$('copyBtn').addEventListener('click',function(){if(!$('resultOut').value){msg('Test first, then copy.',true);return;}copyText($('resultOut').value,'Matches');});"
+}

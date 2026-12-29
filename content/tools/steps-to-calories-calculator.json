@@ -1,0 +1,14 @@
+{
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "css": "",
+  "title": "Steps to Calories Calculator",
+  "icon": "👣",
+  "description": "Estimate distance walked and calories burned from your step count and body weight.",
+  "category": "Health Calculators",
+  "howto": "Enter your step count.\nEnter your body weight in kilograms.\nPress Calculate to see estimated distance and calories.",
+  "html": "<label for=\"steps\">Steps</label>\n<input id=\"steps\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"numeric\" placeholder=\"10000\">\n<label for=\"weight\">Body weight (kg)</label>\n<input id=\"weight\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"70\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "js": "run('go',function(){\n var steps=Number($('steps').value),weight=Number($('weight').value);\n if(!(steps>=0&&steps<=200000))throw Error('Enter steps between 0 and 200000.');\n if(!(weight>20&&weight<=300))throw Error('Enter a weight between 20 and 300 kg.');\n var km=steps*0.000762;\n var cal=km*weight*0.9;\n stats($('out'),[['Estimated distance',km.toFixed(2)+' km'],['Estimated calories burned',Math.round(cal)+' kcal'],['Calories per 1000 steps',steps>0?Math.round(cal/steps*1000)+' kcal':'0 kcal']]);\n msg('Estimate only: uses an average step length of about 76 cm and roughly 0.9 kcal per kg per km. Real values vary with height, pace and terrain.');\n});"
+}

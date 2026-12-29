@@ -1,0 +1,14 @@
+{
+  "title": "Screen Resolution Checker",
+  "icon": "🖥️",
+  "description": "See your screen size, browser window size and pixel ratio instantly. Nothing is saved.",
+  "category": "Utility Tools",
+  "subcategory": "Device Tools",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Press Run to read your screen details.\nResize the browser window and run again to see the window size change.\nYour details are shown only to you and never saved or sent.",
+  "html": "<p>Tap Run to check this device screen.</p>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){\n  var s=window.screen||{};\n  var rows=[\n    ['Screen resolution',(s.width||'?')+' x '+(s.height||'?')+' px'],\n    ['Available screen area',(s.availWidth||'?')+' x '+(s.availHeight||'?')+' px'],\n    ['Browser window (viewport)',window.innerWidth+' x '+window.innerHeight+' px'],\n    ['Device pixel ratio',String(window.devicePixelRatio||1)],\n    ['Colour depth',(s.colorDepth||'?')+'-bit'],\n    ['Orientation',(s.orientation&&s.orientation.type)||(window.innerWidth>=window.innerHeight?'landscape':'portrait')],\n    ['Touch points',String(navigator.maxTouchPoints||0)]\n  ];\n  stats($('out'),rows);\n  msg('Done. These details come from your own browser and are not saved or sent anywhere.');\n});"
+}

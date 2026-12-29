@@ -1,0 +1,14 @@
+{
+  "title": "Palindrome Checker",
+  "icon": "🔁",
+  "description": "Check whether a word or sentence reads the same forwards and backwards.",
+  "category": "Text Tools",
+  "subcategory": "Text Analysis",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Type a word or sentence.\nPress Check.\nSpaces and punctuation are ignored.",
+  "html": "<label for=\"text\">Word or sentence</label>\n<input id=\"text\" type=\"text\" placeholder=\"Madam, racecar, never odd or even\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Check</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var raw = $('text').value.trim();\n  if (!raw) throw Error('Type a word or sentence first.');\n  var clean = raw.toLowerCase().replace(/[^a-z0-9]/g,'');\n  if (!clean) throw Error('Use letters or numbers so there is something to check.');\n  var reversed = clean.split('').reverse().join('');\n  var isPal = clean === reversed;\n  stats($('out'), [\n    ['Result', isPal ? '✅ Yes, it is a palindrome' : '❌ Not a palindrome'],\n    ['Cleaned text', clean],\n    ['Reversed', reversed],\n    ['Characters checked', clean.length]\n  ]);\n  msg(isPal ? 'It reads the same forwards and backwards.' : 'The forwards and backwards versions are different.');\n});"
+}

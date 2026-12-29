@@ -1,0 +1,14 @@
+{
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "css": "",
+  "title": "GST Inclusive Calculator",
+  "icon": "🧾",
+  "description": "Add GST to a price or remove GST from a total to find the base amount and tax.",
+  "category": "Finance Tools",
+  "howto": "Choose Add GST or Remove GST.\nEnter the amount.\nEnter the GST rate in percent.\nPress Calculate to see the base amount, GST amount and total.",
+  "html": "<label for=\"mode\">Mode</label>\n<select id=\"mode\"><option value=\"add\">Add GST (amount is before GST)</option><option value=\"remove\">Remove GST (amount includes GST)</option></select>\n<label for=\"amount\">Amount (₹)</label>\n<input id=\"amount\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"1000\">\n<label for=\"rate\">GST rate (%)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"18\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go',function(){\n var amt=Number($('amount').value),rate=Number($('rate').value);\n if(!isFinite(amt)||amt<0)throw Error('Enter a valid amount.');\n if(!isFinite(rate)||rate<0||rate>100)throw Error('Enter a GST rate between 0 and 100.');\n var base,gst,total;\n if($('mode').value==='add'){base=amt;gst=amt*rate/100;total=base+gst;}\n else{total=amt;base=amt*100/(100+rate);gst=total-base;}\n stats($('out'),[['Base amount (before GST)',money(base)],['GST amount ('+rate+'%)',money(gst)],['Total (including GST)',money(total)]]);\n msg('Done. Check the correct GST slab for your goods or services before invoicing.');\n});"
+}

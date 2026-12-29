@@ -1,0 +1,14 @@
+{
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "css": "",
+  "title": "Home Loan vs Rent Calculator",
+  "icon": "🏠",
+  "description": "Compare the rough cost of buying with a home loan against renting over the same years.",
+  "category": "Finance Tools",
+  "howto": "Enter the home price and loan interest rate.\nEnter the loan term and your monthly rent.\nEnter how many years you will stay.\nPress Calculate to compare total outgo. Assumptions are shown with the result.",
+  "html": "<label for=\"price\">Home price (₹)</label>\n<input id=\"price\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"5000000\">\n<label for=\"rate\">Loan interest rate (% per year)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"8.5\">\n<label for=\"term\">Loan term (years)</label>\n<input id=\"term\" type=\"number\" min=\"1\" step=\"any\" inputmode=\"decimal\" placeholder=\"20\">\n<label for=\"rent\">Monthly rent (₹)</label>\n<input id=\"rent\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"20000\">\n<label for=\"stay\">Years you will stay</label>\n<input id=\"stay\" type=\"number\" min=\"1\" step=\"any\" inputmode=\"decimal\" placeholder=\"10\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "js": "function money(n){return '\\u20B9'+Math.round(n).toLocaleString('en-IN');}\nrun('go',function(){\n var price=Number($('price').value),rate=Number($('rate').value),term=Number($('term').value),rent=Number($('rent').value),stay=Number($('stay').value);\n if(!(price>0))throw Error('Enter a valid home price.');\n if(!(rate>=0&&rate<=30))throw Error('Enter a loan rate between 0 and 30.');\n if(!(term>=1&&term<=40))throw Error('Enter a loan term between 1 and 40 years.');\n if(!(rent>=0))throw Error('Enter a valid monthly rent.');\n if(!(stay>=1&&stay<=50))throw Error('Enter stay years between 1 and 50.');\n var down=price*0.2,loan=price-down,r=rate/1200,n=term*12;\n var emi=r>0?loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):loan/n;\n var months=Math.min(stay*12,n);\n var paidEmi=emi*months;\n var balance=r>0?loan*Math.pow(1+r,months)-emi*(Math.pow(1+r,months)-1)/r:loan-emi*months;\n var equity=price-Math.max(balance,0);\n var buyCost=down+paidEmi-equity;\n var rentCost=rent*12*stay;\n stats($('out'),[['Down payment (20% assumed)',money(down)],['Monthly EMI',money(emi)],['Net cost of buying over '+stay+' years',money(buyCost)],['Total rent over '+stay+' years',money(rentCost)],['Cheaper by this rough estimate',buyCost<rentCost?'Buying, by '+money(rentCost-buyCost):'Renting, by '+money(buyCost-rentCost)]]);\n msg('Assumptions: 20% down payment, home value stays flat, rent stays flat, no maintenance, tax, insurance or investment return counted. This is a rough estimate only, not financial advice.');\n});"
+}

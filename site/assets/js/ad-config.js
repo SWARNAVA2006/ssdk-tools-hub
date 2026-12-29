@@ -8,6 +8,7 @@
    ============================================================ */
 window.SSDK_ADS = {
   enabled: false,
+  common: '',         /* PASTE ONCE: same ad on EVERY page/slot below (home, all 300 tool pages, categories). Fill a specific slot only if you want a different ad there. */
   home_top: '',       /* Home, below hero search */
   home: '',           /* Home, after Popular tools */
   home_bottom: '',    /* Home, before Share with friends */
