@@ -217,13 +217,13 @@ const VERSION = hash.digest('hex').slice(0, 10);
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'SSDK Tools Hub';
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || 'Free online tools that run in your browser. No login, no upload.';
     const relUrl = rel.split(path.sep).join('/');
-    const url = 'https://falling-night-e8f7.dearswarnavadaskarmakar.workers.dev/' + relUrl.replace(/index\.html$/, '');
+    const url = 'https://ssdk-tools-hub.pages.dev/' + relUrl.replace(/index\.html$/, '');
     const schema = relUrl.startsWith('tools/')
       ? { '@context': 'https://schema.org', '@type': 'WebApplication', name: title.replace(/\s*[-|].*$/, ''), url: url, description: desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }
       : { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SSDK Tools Hub', url: url, description: desc };
     const seo = '<meta property="og:type" content="website"><meta property="og:site_name" content="SSDK Tools Hub">' +
       '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '">' +
-      '<meta property="og:url" content="' + url + '"><meta property="og:image" content="https://falling-night-e8f7.dearswarnavadaskarmakar.workers.dev/assets/images/logo.png">' +
+      '<meta property="og:url" content="' + url + '"><meta property="og:image" content="https://ssdk-tools-hub.pages.dev/assets/images/logo.png">' +
       '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="' + esc(title) + '">' +
       '<meta name="twitter:description" content="' + esc(desc) + '">' +
       '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '<\/script>';

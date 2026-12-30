@@ -711,7 +711,7 @@ document.body.insertAdjacentHTML('beforeend',`<div class="sh-footer"><nav>${p('a
         f.value=v;filled++;}
       else if(f.tagName==='TEXTAREA'){f.value='SSDK Tools Hub makes free tools that run in your browser. No login, no upload, just open a tool and finish your work.';filled++}
       else if(f.type==='email'){f.value='you@example.com';filled++}
-      else if(f.type==='url'||/url|link/.test(key)){f.value='https://falling-night-e8f7.dearswarnavadaskarmakar.workers.dev/';filled++}
+      else if(f.type==='url'||/url|link/.test(key)){f.value='https://ssdk-tools-hub.pages.dev/';filled++}
       else if(/name/.test(key)){f.value='Swarnava';filled++}
       else if(f.type==='text'||!f.type){f.value='SSDK Tools';filled++}
       f.dispatchEvent(new Event('input',{bubbles:true}));
@@ -749,7 +749,7 @@ document.body.insertAdjacentHTML('beforeend',`<div class="sh-footer"><nav>${p('a
     c.fillStyle='#111827';c.font='27px system-ui,sans-serif';
     lines.forEach(function(l,i){c.fillText(l,36,140+i*40)});
     c.fillStyle='#64748b';c.font='22px system-ui,sans-serif';
-    c.fillText('SSDK Tools Hub · falling-night-e8f7.dearswarnavadaskarmakar.workers.dev',36,cv.height-28);
+    c.fillText('SSDK Tools Hub · ssdk-tools-hub.pages.dev',36,cv.height-28);
     var a=document.createElement('a');a.download=slug+'-result.png';a.href=cv.toDataURL('image/png');a.click();});
 })();
 

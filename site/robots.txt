@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://falling-night-e8f7.dearswarnavadaskarmakar.workers.dev/sitemap.xml
+Sitemap: https://ssdk-tools-hub.pages.dev/sitemap.xml
