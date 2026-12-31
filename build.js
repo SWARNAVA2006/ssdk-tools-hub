@@ -212,6 +212,10 @@ const VERSION = hash.digest('hex').slice(0, 10);
     if (e.isDirectory()) { if (e.name !== 'assets') seoPass(rel); continue; }
     if (!e.name.endsWith('.html')) continue;
     let html = read(rel);
+    if (!html.includes('rel="apple-touch-icon"')) {
+      const fav = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png"><link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">';
+      html = html.replace('</head>', fav + '</head>'); write(rel, html);
+    }
     if (html.includes('property="og:')) continue;
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'SSDK Tools Hub';

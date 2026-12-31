@@ -1,0 +1,14 @@
+{
+  "title": "Color Palette from Hex",
+  "icon": "🎨",
+  "description": "Make tints, shades and matching colours from one hex colour.",
+  "category": "Color Tools",
+  "subcategory": "Palettes",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type a hex colour like #2563eb.\nPress Run.\nCopy any colour from the palette.",
+  "html": "<label for=\"hex\">Hex colour</label>\n<input id=\"hex\" type=\"text\" value=\"#2563eb\" placeholder=\"#2563eb\">\n<label for=\"picker\">Or pick a colour</label>\n<input id=\"picker\" type=\"color\" value=\"#2563eb\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Make Palette</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar v=$('hex').value.trim().replace('#','');\nif(v.length===3)v=v.split('').map(function(c){return c+c}).join('');\nif(!/^[0-9a-fA-F]{6}$/.test(v))throw Error('Type a valid hex colour like #2563eb.');\nvar r=parseInt(v.slice(0,2),16),g=parseInt(v.slice(2,4),16),b=parseInt(v.slice(4,6),16);\nfunction hex(R,G,B){return '#'+[R,G,B].map(function(x){return Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')}).join('')}\nfunction mix(t){return hex(r+(255-r)*t,g+(255-g)*t,b+(255-b)*t)}\nfunction shade(t){return hex(r*(1-t),g*(1-t),b*(1-t))}\nvar rows=[['Base','#'+v.toLowerCase()],['Tint 25%',mix(.25)],['Tint 50%',mix(.5)],['Tint 75%',mix(.75)],['Shade 25%',shade(.25)],['Shade 50%',shade(.5)],['Shade 75%',shade(.75)],['Complement',hex(255-r,255-g,255-b)]];\nvar html='<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px\">'+rows.map(function(x){return '<div style=\"border:1px solid #ddd;border-radius:12px;overflow:hidden\"><div style=\"height:64px;background:'+x[1]+'\"></div><div style=\"padding:8px\"><b>'+x[0]+'</b><br>'+x[1]+'</div></div>'}).join('')+'</div>';\n$('out').innerHTML=html;\nmsg('Palette ready. Click a hex code to copy it from the text.');\n});"
+}

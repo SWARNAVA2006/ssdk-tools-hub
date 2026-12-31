@@ -1,0 +1,14 @@
+{
+  "title": "Gold Loan Calculator",
+  "icon": "🥇",
+  "description": "Estimate how much loan you can get against gold jewellery and its EMI.",
+  "category": "Finance Tools",
+  "subcategory": "Loans",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter gold weight in grams and purity in karat.\nEnter today's gold price per gram for 24K gold.\nSet loan-to-value (LTV) percent your lender offers, interest rate and tenure.\nPress Run. This is an estimate, not a loan offer.",
+  "html": "<label for=\"weight\">Gold weight (grams)</label>\n<input id=\"weight\" type=\"number\" min=\"0.1\" step=\"0.1\" value=\"20\">\n<label for=\"karat\">Purity (karat)</label>\n<select id=\"karat\"><option value=\"24\">24K</option><option value=\"22\" selected>22K</option><option value=\"20\">20K</option><option value=\"18\">18K</option><option value=\"14\">14K</option></select>\n<label for=\"price\">Gold price per gram, 24K (₹)</label>\n<input id=\"price\" type=\"number\" min=\"1\" step=\"1\" value=\"7500\">\n<label for=\"ltv\">Loan to value / LTV (%)</label>\n<input id=\"ltv\" type=\"number\" min=\"1\" max=\"100\" step=\"1\" value=\"75\">\n<label for=\"rate\">Interest rate per year (%)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"0.1\" value=\"11\">\n<label for=\"months\">Tenure (months)</label>\n<input id=\"months\" type=\"number\" min=\"1\" max=\"120\" step=\"1\" value=\"12\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var w = Number($('weight').value), k = Number($('karat').value), p = Number($('price').value);\n  var ltv = Number($('ltv').value), rate = Number($('rate').value), n = Number($('months').value);\n  if (!(w > 0) || !(p > 0) || !(ltv > 0 && ltv <= 100) || !(rate >= 0) || !(n >= 1)) { msg('Check weight, price, LTV, rate and tenure.', true); return; }\n  var value = w * (k / 24) * p;\n  var loan = value * ltv / 100;\n  var mr = rate / 1200, emi = mr > 0 ? loan * mr * Math.pow(1 + mr, n) / (Math.pow(1 + mr, n) - 1) : loan / n;\n  var fmt = function (x) { return '₹' + Math.round(x).toLocaleString('en-IN'); };\n  stats($('out'), [\n    ['Gold value (approx)', fmt(value)],\n    ['Maximum loan at ' + ltv + '% LTV', fmt(loan)],\n    ['Monthly EMI', fmt(emi)],\n    ['Total interest', fmt(emi * n - loan)],\n    ['Total repayment', fmt(emi * n)]\n  ]);\n  msg('Estimate only. Lenders value gold their own way and may charge processing fees.');\n});"
+}

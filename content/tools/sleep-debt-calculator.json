@@ -1,0 +1,14 @@
+{
+  "category": "Health Calculators",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "css": "",
+  "title": "Sleep Debt Calculator",
+  "icon": "🌙",
+  "description": "Estimate sleep debt from your target and actual sleep over recent nights. General information only.",
+  "subcategory": "Sleep",
+  "howto": "Adults only. Enter how many hours of sleep you aim for each night.\nEnter your average actual sleep and how many nights to count.\nPress Run to see the estimated debt and a gentle catch-up plan.\nThis is general information, not medical advice. Ongoing poor sleep, loud snoring or daytime sleepiness should be discussed with a doctor. Checked on 31 December 2026.",
+  "html": "<label for=\"target\">Target sleep per night (hours)</label>\n<input id=\"target\" type=\"number\" min=\"4\" max=\"12\" step=\"0.25\" value=\"8\">\n<label for=\"actual\">Average actual sleep per night (hours)</label>\n<input id=\"actual\" type=\"number\" min=\"0\" max=\"16\" step=\"0.25\" placeholder=\"e.g. 6.5\">\n<label for=\"nights\">Nights to count</label>\n<input id=\"nights\" type=\"number\" min=\"1\" max=\"30\" value=\"7\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>\n<p class=\"hint\">Adults only. General information only, not medical advice. Most adults need 7 to 9 hours. Contact a doctor if poor sleep continues.</p>",
+  "js": "run('go', function () {\n  var target = parseFloat($('target').value), actual = parseFloat($('actual').value), nights = parseFloat($('nights').value);\n  if (isNaN(target) || target < 4 || target > 12) { msg('Enter a target between 4 and 12 hours.', true); return; }\n  if (isNaN(actual) || actual < 0 || actual > 16) { msg('Enter average actual sleep between 0 and 16 hours.', true); return; }\n  if (isNaN(nights) || nights < 1 || nights > 30) { msg('Enter nights between 1 and 30.', true); return; }\n  var debt = Math.max(0, (target - actual) * nights);\n  var extra = debt > 0 ? Math.min(1, debt / 7) : 0;\n  stats($('out'), [\n    ['Estimated sleep debt', debt.toFixed(1) + ' hours over ' + nights + ' nights'],\n    ['Shortfall per night', Math.max(0, target - actual).toFixed(2) + ' hours'],\n    ['Gentle catch-up', debt > 0 ? 'Add about ' + Math.round(extra * 60) + ' minutes per night for the next week, and keep a regular wake time.' : 'No debt on these numbers. Keep your regular sleep time.']\n  ]);\n  msg('General information only, not medical advice. Contact a doctor if you are very sleepy in the day or sleep problems continue.');\n});"
+}

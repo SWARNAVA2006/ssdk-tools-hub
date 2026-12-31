@@ -1,0 +1,14 @@
+{
+  "title": "Text Summarizer by Sentences",
+  "icon": "📝",
+  "description": "Shorten long text by keeping its most important sentences, in your browser.",
+  "category": "Text Tools",
+  "subcategory": "Writing",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Paste your text (at least a few sentences).\nChoose how many sentences to keep.\nPress Run. Sentences are scored by important repeated words and kept in original order.\nYour text never leaves your browser.",
+  "html": "<label for=\"text\">Your text</label>\n<textarea id=\"text\" rows=\"8\" placeholder=\"Paste a paragraph or article here...\"></textarea>\n<label for=\"count\">Sentences to keep</label>\n<input id=\"count\" type=\"number\" min=\"1\" max=\"20\" step=\"1\" value=\"3\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var text = $('text').value.trim(), keep = Number($('count').value);\n  if (!text) { msg('Paste some text first.', true); return; }\n  var sentences = text.match(/[^.!?]+[.!?]+[\"')\\]]*|[^.!?]+$/g) || [];\n  sentences = sentences.map(function (s) { return s.trim(); }).filter(function (s) { return s.split(/\\s+/).length >= 3; });\n  if (sentences.length < 2) { msg('Enter at least 2 full sentences.', true); return; }\n  if (!(keep >= 1)) keep = 3;\n  keep = Math.min(keep, sentences.length);\n  var stop = {the:1,a:1,an:1,and:1,or:1,of:1,to:1,in:1,is:1,are:1,was:1,were:1,it:1,this:1,that:1,for:1,on:1,with:1,as:1,by:1,at:1,from:1,be:1,has:1,have:1,had:1,not:1,but:1};\n  var freq = {};\n  text.toLowerCase().replace(/[^a-z0-9\\s]/g, ' ').split(/\\s+/).forEach(function (w) {\n    if (w.length > 2 && !stop[w]) freq[w] = (freq[w] || 0) + 1;\n  });\n  var scored = sentences.map(function (s, i) {\n    var words = s.toLowerCase().replace(/[^a-z0-9\\s]/g, ' ').split(/\\s+/).filter(Boolean);\n    var score = 0;\n    words.forEach(function (w) { if (freq[w]) score += freq[w]; });\n    return { i: i, s: s, score: score / Math.max(words.length, 1) };\n  });\n  var chosen = scored.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, keep)\n    .sort(function (a, b) { return a.i - b.i; });\n  var summary = chosen.map(function (c) { return c.s; }).join(' ');\n  var origWords = text.split(/\\s+/).length, sumWords = summary.split(/\\s+/).length;\n  stats($('out'), [\n    ['Summary', summary],\n    ['Original', sentences.length + ' sentences, ' + origWords + ' words'],\n    ['Summary size', keep + ' sentences, ' + sumWords + ' words'],\n    ['Shortened by', Math.max(0, Math.round((1 - sumWords / origWords) * 100)) + '%']\n  ]);\n  msg('Done. This picks key sentences; it does not rewrite your text.');\n});"
+}

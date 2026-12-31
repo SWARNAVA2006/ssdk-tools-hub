@@ -1,0 +1,14 @@
+{
+  "title": "Overtime Pay Calculator",
+  "icon": "🕐",
+  "description": "Calculate overtime pay at 1.5x, 2x or custom rate.",
+  "category": "Finance Tools",
+  "subcategory": "Salary",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter hourly rate.\nEnter overtime hours and multiplier.\nPress Run.",
+  "html": "<label for=\"rate\">Hourly rate (₹)</label><input id=\"rate\" type=\"number\" min=\"0\" step=\"any\" placeholder=\"300\"><label for=\"hours\">Overtime hours</label><input id=\"hours\" type=\"number\" min=\"0\" step=\"any\" placeholder=\"10\"><label for=\"mult\">Overtime multiplier</label><select id=\"mult\"><option value=\"1.5\">1.5x (time and half)</option><option value=\"2\">2x (double)</option><option value=\"1\">1x (normal)</option></select><div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go',function(){var r=Number($('rate').value),h=Number($('hours').value),m=Number($('mult').value);if(!(r>0))throw Error('Enter hourly rate above 0.');if(!(h>0))throw Error('Enter overtime hours above 0.');stats($('out'),[['Overtime rate per hour',money(r*m)],['Overtime pay',money(r*m*h)],['Normal pay for same hours',money(r*h)],['Extra over normal',money(r*h*(m-1))]]);msg('Check your company overtime policy.');});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Stock Profit Calculator",
+  "icon": "📈",
+  "description": "Calculate profit or loss, return percent and break-even price for shares.",
+  "category": "Finance Tools",
+  "subcategory": "Investments",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter buy price, sell price and number of shares.\nAdd brokerage and charges if any.\nPress Run to see net profit or loss.",
+  "html": "<label for=\"buy\">Buy price per share (₹)</label>\n<input id=\"buy\" type=\"number\" min=\"0\" step=\"any\" value=\"500\">\n<label for=\"sell\">Sell price per share (₹)</label>\n<input id=\"sell\" type=\"number\" min=\"0\" step=\"any\" value=\"650\">\n<label for=\"qty\">Number of shares</label>\n<input id=\"qty\" type=\"number\" min=\"1\" step=\"1\" value=\"100\">\n<label for=\"charges\">Brokerage and charges total (₹)</label>\n<input id=\"charges\" type=\"number\" min=\"0\" step=\"any\" value=\"50\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var buy = Number($('buy').value), sell = Number($('sell').value), qty = Number($('qty').value), ch = Number($('charges').value);\n  if (!(buy > 0) || !(sell >= 0) || !(qty >= 1) || !(ch >= 0)) { msg('Check buy price, sell price, quantity and charges.', true); return; }\n  var invested = buy * qty, received = sell * qty, gross = received - invested, net = gross - ch;\n  var fmt = function (x) { return '₹' + Math.round(x).toLocaleString('en-IN'); };\n  stats($('out'), [\n    ['Total invested', fmt(invested)],\n    ['Sell value', fmt(received)],\n    ['Gross profit / loss', fmt(gross)],\n    ['Net profit / loss after charges', fmt(net)],\n    ['Return percent', (net / invested * 100).toFixed(2) + '%'],\n    ['Break-even sell price', '₹' + ((invested + ch) / qty).toFixed(2)]\n  ]);\n  msg(net >= 0 ? 'Profit after charges.' : 'Loss after charges. Taxes are not included.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Electricity Unit Calculator",
+  "icon": "⚡",
+  "description": "Calculate electricity units (kWh) used by an appliance and its running cost.",
+  "category": "Utility Tools",
+  "subcategory": "Daily Life",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter the appliance power in watts (printed on the device).\nEnter hours used per day and days per month.\nEnter your electricity rate per unit if you know it.\nPress Run. 1 unit = 1 kWh = 1000 watts for 1 hour.",
+  "html": "<label for=\"watts\">Appliance power (watts)</label>\n<input id=\"watts\" type=\"number\" min=\"1\" step=\"1\" value=\"100\">\n<label for=\"hours\">Hours used per day</label>\n<input id=\"hours\" type=\"number\" min=\"0\" max=\"24\" step=\"0.5\" value=\"8\">\n<label for=\"days\">Days per month</label>\n<input id=\"days\" type=\"number\" min=\"1\" max=\"31\" step=\"1\" value=\"30\">\n<label for=\"rate\">Rate per unit (₹, optional)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"0.1\" value=\"7\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var w = Number($('watts').value), h = Number($('hours').value), d = Number($('days').value), r = Number($('rate').value);\n  if (!(w > 0) || !(h > 0 && h <= 24) || !(d >= 1 && d <= 31)) { msg('Enter watts above 0, hours 0-24 and days 1-31.', true); return; }\n  var perDay = w * h / 1000, perMonth = perDay * d;\n  var pairs = [\n    ['Units per day', perDay.toFixed(2) + ' units (kWh)'],\n    ['Units per month', perMonth.toFixed(2) + ' units'],\n    ['Units per year', (perMonth * 12).toFixed(1) + ' units']\n  ];\n  if (r > 0) {\n    pairs.push(['Cost per day', '₹' + (perDay * r).toFixed(2)]);\n    pairs.push(['Cost per month', '₹' + (perMonth * r).toFixed(2)]);\n    pairs.push(['Cost per year', '₹' + (perMonth * 12 * r).toFixed(2)]);\n  }\n  stats($('out'), pairs);\n  msg('Done. Actual bill also includes fixed charges and slab rates, so it may differ.');\n});"
+}

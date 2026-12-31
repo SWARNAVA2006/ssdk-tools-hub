@@ -1,0 +1,14 @@
+{
+  "title": "Time Duration Calculator",
+  "icon": "⏱️",
+  "description": "Add or subtract hours, minutes and seconds and see total duration.",
+  "category": "Utility Tools",
+  "subcategory": "Date & Time",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter first duration.\nEnter second duration and choose add or subtract.\nPress Run.",
+  "html": "<label for=\"h1\">First hours</label>\n<input id=\"h1\" type=\"number\" min=\"0\" value=\"1\">\n<label for=\"m1\">First minutes</label>\n<input id=\"m1\" type=\"number\" min=\"0\" value=\"30\">\n<label for=\"s1\">First seconds</label>\n<input id=\"s1\" type=\"number\" min=\"0\" value=\"0\">\n<label for=\"op\">Operation</label>\n<select id=\"op\"><option value=\"add\">Add</option><option value=\"sub\">Subtract</option></select>\n<label for=\"h2\">Second hours</label>\n<input id=\"h2\" type=\"number\" min=\"0\" value=\"0\">\n<label for=\"m2\">Second minutes</label>\n<input id=\"m2\" type=\"number\" min=\"0\" value=\"45\">\n<label for=\"s2\">Second seconds</label>\n<input id=\"s2\" type=\"number\" min=\"0\" value=\"0\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nfunction sec(h,m,s){h=Number($(h).value||0);m=Number($(m).value||0);s=Number($(s).value||0);\nif(h<0||m<0||s<0||!isFinite(h+m+s)) throw Error('Enter non-negative numbers.');\nreturn h*3600+m*60+s;}\nvar a=sec('h1','m1','s1'),b=sec('h2','m2','s2');\nvar total=$('op').value==='add'?a+b:a-b;\nvar sign=total<0?'-':'';var t=Math.abs(total);\nvar h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.round(t%60);\nstats($('out'),[['Result',sign+h+'h '+m+'m '+s+'s'],['Total seconds',total.toLocaleString('en-IN')],['Total minutes',(total/60).toFixed(2)],['Total hours',(total/3600).toFixed(4)],['Days',(total/86400).toFixed(4)]]);\nmsg('');});"
+}

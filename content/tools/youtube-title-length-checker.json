@@ -1,0 +1,14 @@
+{
+  "title": "YouTube Title Length Checker",
+  "icon": "▶️",
+  "description": "Check your YouTube title length, word count and whether it may get cut off.",
+  "category": "Social Media Tools",
+  "subcategory": "YouTube",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type or paste your video title.\nPress Run.\nYouTube allows up to 100 characters, but titles longer than about 60 characters often get cut off in search and suggested videos.",
+  "html": "<label for=\"title\">Video title</label>\n<textarea id=\"title\" rows=\"3\" placeholder=\"Type your YouTube title here\"></textarea>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var t = $('title').value.trim();\n  if (!t) { msg('Type a title first.', true); return; }\n  var len = t.length;\n  var words = t.split(/\\s+/).filter(Boolean).length;\n  var verdict = len > 100 ? 'Too long: YouTube limit is 100 characters' : len > 60 ? 'OK, but may get cut off after about 60 characters' : 'Good length, should show in full';\n  var preview = len > 60 ? t.slice(0, 60) + '…' : t;\n  stats($('out'), [['Characters', len + ' / 100'], ['Words', words], ['Verdict', verdict], ['Search preview', preview]]);\n  msg('Done. Put the most important words near the start of the title.');\n});"
+}
