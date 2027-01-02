@@ -1,0 +1,14 @@
+{
+  "title": "Instagram Engagement Calculator",
+  "icon": "📸",
+  "description": "Calculate Instagram engagement rate from followers, likes, comments, saves and shares.",
+  "category": "Social Media Tools",
+  "subcategory": "Instagram",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter followers and average likes, comments, saves and shares per post.\nPress Run.\nEngagement rate = total engagements divided by followers, multiplied by 100.",
+  "html": "<label for=\"followers\">Followers</label>\n<input id=\"followers\" type=\"number\" min=\"1\" placeholder=\"e.g. 10000\">\n<label for=\"likes\">Average likes per post</label>\n<input id=\"likes\" type=\"number\" min=\"0\" value=\"0\">\n<label for=\"comments\">Average comments per post</label>\n<input id=\"comments\" type=\"number\" min=\"0\" value=\"0\">\n<label for=\"saves\">Average saves per post</label>\n<input id=\"saves\" type=\"number\" min=\"0\" value=\"0\">\n<label for=\"shares\">Average shares per post</label>\n<input id=\"shares\" type=\"number\" min=\"0\" value=\"0\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var f = parseFloat($('followers').value);\n  if (isNaN(f) || f <= 0) { msg('Enter followers first.', true); return; }\n  var likes = parseFloat($('likes').value)||0;\n  var comments = parseFloat($('comments').value)||0;\n  var saves = parseFloat($('saves').value)||0;\n  var shares = parseFloat($('shares').value)||0;\n  var total = likes + comments + saves + shares;\n  var rate = total / f * 100;\n  var verdict = rate >= 6 ? 'Excellent engagement' : rate >= 3 ? 'Good engagement' : rate >= 1 ? 'Average engagement' : 'Low engagement - try stronger hooks, reels and replying to comments';\n  stats($('out'), [\n    ['Total engagements per post', total.toLocaleString('en-IN')],\n    ['Engagement rate', rate.toFixed(2) + '%'],\n    ['Likes rate', (likes/f*100).toFixed(2) + '%'],\n    ['Comments rate', (comments/f*100).toFixed(2) + '%'],\n    ['Verdict', verdict]\n  ]);\n  msg('Done. Compare your rate over time, not only with big accounts.');\n});"
+}

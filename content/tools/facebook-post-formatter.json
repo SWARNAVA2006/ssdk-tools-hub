@@ -1,0 +1,14 @@
+{
+  "title": "Facebook Post Formatter",
+  "icon": "👍",
+  "description": "Format a Facebook post with line breaks, hashtags and a call to action.",
+  "category": "Social Media Tools",
+  "subcategory": "Facebook",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Write your post text.\nAdd hashtags and an optional call to action.\nPress Run to get a clean, ready-to-copy formatted post.",
+  "html": "<label for=\"text\">Post text</label>\n<textarea id=\"text\" rows=\"6\" placeholder=\"Write your Facebook post here\"></textarea>\n<label for=\"tags\">Hashtags (comma or space separated, optional)</label>\n<input id=\"tags\" type=\"text\" placeholder=\"e.g. tools, free, india\">\n<label for=\"cta\">Call to action (optional)</label>\n<input id=\"cta\" type=\"text\" placeholder=\"e.g. Comment your opinion below\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var t = $('text').value.trim();\n  if (!t) { msg('Write your post first.', true); return; }\n  var cta = $('cta').value.trim();\n  var rawTags = $('tags').value.split(/[\\s,]+/).filter(Boolean);\n  var seen = {}, tags = [];\n  rawTags.forEach(function(x){\n    var clean = x.replace(/^#+/, '').replace(/[^\\p{L}\\p{N}_]/gu, '');\n    if (clean && !seen[clean.toLowerCase()]) { seen[clean.toLowerCase()] = 1; tags.push('#' + clean); }\n  });\n  tags = tags.slice(0, 10);\n  var formatted = t.replace(/\\n{3,}/g, '\\n\\n');\n  if (cta) formatted += '\\n\\n' + cta;\n  if (tags.length) formatted += '\\n\\n' + tags.join(' ');\n  stats($('out'), [\n    ['Formatted post', formatted],\n    ['Characters', formatted.length],\n    ['Words', formatted.split(/\\s+/).filter(Boolean).length],\n    ['Hashtags', tags.length ? tags.join(' ') : 'None']\n  ]);\n  msg('Done. Copy the formatted post and paste it into Facebook.');\n});"
+}

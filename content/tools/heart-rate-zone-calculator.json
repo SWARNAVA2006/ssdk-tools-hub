@@ -1,0 +1,14 @@
+{
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "css": "",
+  "title": "Heart Rate Zone Calculator",
+  "icon": "❤️",
+  "description": "Estimate maximum heart rate and training zones from your age.",
+  "category": "Health Calculators",
+  "howto": "Enter your age in years.\nPress Calculate to see estimated maximum heart rate and training zones.",
+  "html": "<label for=\"age\">Age (years)</label>\n<input id=\"age\" type=\"number\" min=\"10\" max=\"100\" step=\"1\" inputmode=\"numeric\" placeholder=\"30\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "js": "run('go',function(){\n var age=Number($('age').value);\n if(!(age>=10&&age<=100))throw Error('Enter an age between 10 and 100.');\n var max=220-age;\n function z(a,b){return Math.round(max*a/100)+' - '+Math.round(max*b/100)+' bpm';}\n stats($('out'),[['Estimated maximum heart rate',max+' bpm'],['Zone 1 (50-60%, very light)',z(50,60)],['Zone 2 (60-70%, light)',z(60,70)],['Zone 3 (70-80%, moderate)',z(70,80)],['Zone 4 (80-90%, hard)',z(80,90)],['Zone 5 (90-100%, maximum)',z(90,100)]]);\n msg('General information only, using the common 220 minus age estimate. It is not medical advice. Talk to a doctor before hard exercise, especially with heart conditions or symptoms.');\n});"
+}

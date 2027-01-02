@@ -1,0 +1,14 @@
+{
+  "title": "Calories Burned Calculator",
+  "icon": "🔥",
+  "description": "Estimate calories burned during walking, running, cycling, swimming, yoga or gym exercise.",
+  "category": "Health Calculators",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter your body weight in kg.\nChoose the activity and how many minutes you did it.\nPress Calculate for an estimate of calories (kcal) burned.",
+  "html": "<label for=\"weight\">Body weight (kg)</label>\n<input id=\"weight\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"70\">\n<label for=\"activity\">Activity</label>\n<select id=\"activity\">\n<option value=\"3.5\">Walking (moderate pace)</option>\n<option value=\"4.3\" selected>Brisk walking</option>\n<option value=\"9.8\">Running (about 10 km/h)</option>\n<option value=\"7.5\">Cycling (moderate)</option>\n<option value=\"8\">Swimming (moderate)</option>\n<option value=\"2.5\">Yoga (gentle)</option>\n<option value=\"5\">Gym / weight training</option>\n</select>\n<label for=\"mins\">Minutes</label>\n<input id=\"mins\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"30\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar weight=Number($('weight').value);\nvar met=Number($('activity').value);\nvar mins=Number($('mins').value);\nif(!isFinite(weight)||weight<20||weight>300)throw Error('Enter body weight in kg (20 to 300).');\nif(!isFinite(mins)||mins<=0||mins>1440)throw Error('Enter minutes (more than 0, up to 1440).');\nvar kcal=met*3.5*weight/200*mins;\nstats($('out'),[\n['Estimated calories burned',Math.round(kcal)+' kcal'],\n['Per hour at this pace',Math.round(kcal/mins*60)+' kcal'],\n['Activity intensity (MET)',String(met)]\n]);\nmsg('Estimate only, based on standard MET values. Actual calories depend on speed, effort, fitness and body composition. Not medical advice.');\n});"
+}

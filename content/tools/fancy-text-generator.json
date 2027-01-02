@@ -1,0 +1,14 @@
+{
+  "title": "Fancy Text Generator",
+  "icon": "✨",
+  "description": "Convert normal text into fancy Unicode styles for bios, captions and usernames.",
+  "category": "Text Tools",
+  "subcategory": "Style",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type your text.\nPress Run to get many fancy styles at once.\nCopy any style and paste it into Instagram, WhatsApp or a game name.\nSome apps may not show every symbol.",
+  "html": "<label for=\"text\">Your text</label>\n<textarea id=\"text\" rows=\"3\" placeholder=\"Hello World\">Hello World</textarea>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var text = $('text').value.trim();\n  if (!text) { msg('Type some text first.', true); return; }\n  function map(str, upper, lower, digit) {\n    return str.split('').map(function (ch) {\n      var c = ch.charCodeAt(0);\n      if (c >= 65 && c <= 90 && upper) return String.fromCodePoint(upper + c - 65);\n      if (c >= 97 && c <= 122 && lower) return String.fromCodePoint(lower + c - 97);\n      if (c >= 48 && c <= 57 && digit) return String.fromCodePoint(digit + c - 48);\n      return ch;\n    }).join('');\n  }\n  var circled = text.split('').map(function (ch) {\n    var c = ch.toLowerCase().charCodeAt(0);\n    if (c >= 97 && c <= 122) return String.fromCodePoint(0x24D0 + c - 97);\n    if (ch >= '1' && ch <= '9') return String.fromCodePoint(0x2460 + Number(ch) - 1);\n    if (ch === '0') return '\\u24EA';\n    return ch;\n  }).join('');\n  stats($('out'), [\n    ['Bold', map(text, 0x1D400, 0x1D41A, 0x1D7CE)],\n    ['Italic', map(text, 0x1D434, 0x1D44E, 0)],\n    ['Bold italic', map(text, 0x1D468, 0x1D482, 0)],\n    ['Script', map(text, 0x1D49C, 0x1D4B6, 0)],\n    ['Fraktur', map(text, 0x1D504, 0x1D51E, 0)],\n    ['Double struck', map(text, 0x1D538, 0x1D552, 0x1D7D8)],\n    ['Monospace', map(text, 0x1D670, 0x1D68A, 0x1D7F6)],\n    ['Sans bold', map(text, 0x1D5D4, 0x1D5EE, 0x1D7EC)],\n    ['Circled', circled],\n    ['Spaced out', text.split('').join(' ')],\n    ['Star frame', '\\u2605 ' + text + ' \\u2605'],\n    ['Heart frame', '\\u2764 ' + text + ' \\u2764']\n  ]);\n  msg('Done. Copy any style above. A few capital letters have no Script or Fraktur form in Unicode, so those stay normal.');\n});"
+}

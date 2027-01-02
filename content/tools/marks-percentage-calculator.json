@@ -1,0 +1,14 @@
+{
+  "title": "Marks Percentage Calculator",
+  "icon": "🎓",
+  "description": "Add subject marks to get total, percentage and grade instantly.",
+  "category": "Utility Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter marks obtained, one subject per line or comma separated.\nEnter maximum marks per subject.\nPress Calculate.",
+  "html": "<label for=\"marks\">Marks obtained (comma or new line separated)</label>\n<textarea id=\"marks\" rows=\"4\" placeholder=\"85, 90, 78, 92, 88\"></textarea>\n<label for=\"maxm\">Maximum marks per subject</label>\n<input id=\"maxm\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"100\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar raw=$('marks').value.trim();if(!raw)throw Error('Enter your marks first.');\nvar parts=raw.split(/[\\n,;\\s]+/).filter(Boolean).map(Number);\nif(parts.some(function(n){return !isFinite(n)||n<0}))throw Error('Marks must be numbers 0 or above.');\nvar maxT=$('maxm').value.trim(),max=Number(maxT);\nif(maxT===''||!isFinite(max)||max<=0)throw Error('Enter valid maximum marks per subject.');\nif(parts.some(function(n){return n>max}))throw Error('A mark is higher than the maximum marks.');\nvar total=parts.reduce(function(a,b){return a+b},0),full=max*parts.length,pct=total/full*100;\nvar grade=pct>=90?'A+':pct>=80?'A':pct>=70?'B':pct>=60?'C':pct>=50?'D':pct>=40?'E':'F';\nstats($('out'),[['Subjects',String(parts.length)],['Total marks',total+' / '+full],['Percentage',pct.toFixed(2)+'%'],['Grade',grade],['Average per subject',(total/parts.length).toFixed(2)]]);\nmsg('Done. Grade scale is a common guide; your board or school scale may differ.');});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Exam Marks Needed Calculator",
+  "icon": "🎯",
+  "description": "Find marks needed in final exam to reach target percentage.",
+  "category": "Utility Tools",
+  "subcategory": "Study",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter marks already scored and total so far.\nEnter final exam total marks and target percentage.\nPress Run.",
+  "html": "<label for=\"scored\">Marks already scored</label><input id=\"scored\" type=\"number\" min=\"0\" value=\"320\">\n<label for=\"sofar\">Total marks so far</label><input id=\"sofar\" type=\"number\" min=\"1\" value=\"400\">\n<label for=\"final\">Final exam total marks</label><input id=\"final\" type=\"number\" min=\"1\" value=\"100\">\n<label for=\"target\">Target percentage (%)</label><input id=\"target\" type=\"number\" min=\"1\" max=\"100\" value=\"85\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var s=Number($('scored').value),sf=Number($('sofar').value),f=Number($('final').value),t=Number($('target').value);\nif(sf<=0||f<=0||t<=0||t>100||s<0||s>sf)throw Error('Check your marks and target.');\nvar need=(t/100)*(sf+f)-s;var pct=need/f*100;\nstats($('out'),[['Marks needed in final',need<=0?'0 (already reached)':Math.ceil(need)+' / '+f],['Needed percentage in final',need<=0?'0%':pct.toFixed(1)+'%'],['Possible?',need<=f?'Yes':'No, target too high'],['Current percentage',(s/sf*100).toFixed(1)+'%']]);\nmsg(need>f?'Target is not possible with these marks. Try a lower target.':'Done. Good luck!');});"
+}

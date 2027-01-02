@@ -1,0 +1,14 @@
+{
+  "title": "Attendance Planner Pro",
+  "icon": "📅",
+  "description": "Plan how many classes to attend to reach attendance target.",
+  "category": "Utility Tools",
+  "subcategory": "Study",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter classes attended and total classes.\nEnter target percentage and remaining classes.\nPress Run.",
+  "html": "<label for=\"att\">Classes attended</label><input id=\"att\" type=\"number\" min=\"0\" value=\"60\">\n<label for=\"tot\">Total classes held</label><input id=\"tot\" type=\"number\" min=\"1\" value=\"80\">\n<label for=\"rem\">Remaining classes</label><input id=\"rem\" type=\"number\" min=\"0\" value=\"20\">\n<label for=\"target\">Target attendance (%)</label><input id=\"target\" type=\"number\" min=\"1\" max=\"100\" value=\"75\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var a=Number($('att').value),t=Number($('tot').value),r=Number($('rem').value),tg=Number($('target').value);\nif(t<=0||a<0||a>t||r<0||tg<=0||tg>100)throw Error('Check attendance numbers.');\nvar cur=a/t*100;var need=Math.ceil(tg/100*(t+r)-a);if(need<0)need=0;\nstats($('out'),[['Current attendance',cur.toFixed(1)+'%'],['Classes to attend from remaining',need+' / '+r],['Can miss',Math.max(0,r-need)+' classes'],['Possible?',need<=r?'Yes':'No']]);\nmsg(need>r?'Target not possible now. Attend all remaining classes.':'Done.');});"
+}

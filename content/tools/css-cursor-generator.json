@@ -1,0 +1,14 @@
+{
+  "title": "CSS Cursor Generator",
+  "icon": "🖱️",
+  "description": "Pick a CSS cursor style and get the code, with a hover test area.",
+  "category": "Developer Tools",
+  "subcategory": "CSS",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Choose a cursor style.\nPress Generate CSS.\nMove your mouse over the test box to try it, then copy the code.",
+  "html": "<label for=\"cur\">Cursor style</label>\n<select id=\"cur\">\n<option value=\"pointer\" selected>pointer (hand)</option>\n<option value=\"default\">default (arrow)</option>\n<option value=\"text\">text (I-beam)</option>\n<option value=\"move\">move</option>\n<option value=\"grab\">grab</option>\n<option value=\"grabbing\">grabbing</option>\n<option value=\"crosshair\">crosshair</option>\n<option value=\"help\">help</option>\n<option value=\"wait\">wait</option>\n<option value=\"progress\">progress</option>\n<option value=\"not-allowed\">not-allowed</option>\n<option value=\"zoom-in\">zoom-in</option>\n<option value=\"zoom-out\">zoom-out</option>\n<option value=\"ew-resize\">ew-resize</option>\n<option value=\"ns-resize\">ns-resize</option>\n<option value=\"none\">none (hidden)</option>\n</select>\n<label for=\"sel\">Apply to (CSS selector)</label>\n<input id=\"sel\" type=\"text\" value=\".my-element\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate CSS</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar cur=$('cur').value;\nvar sel=($('sel').value||'.my-element').trim().replace(/[<>{}]/g,'')||'.my-element';\nvar css=sel+' {\\n  cursor: '+cur+';\\n}';\nstats($('out'),[['Cursor',cur],['Selector',sel]]);\nvar d=document.createElement('div');\nd.innerHTML='<div style=\"height:130px;display:grid;place-items:center;border:2px dashed #94a3b8;border-radius:16px;font-weight:700;cursor:'+cur+'\">Hover here to test: '+cur+'</div><pre>'+css+'</pre>';\n$('out').appendChild(d);\nmsg('CSS ready to copy. Note: cursor shows on desktop mouse, not on touch screens.');\n});"
+}

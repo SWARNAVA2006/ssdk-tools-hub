@@ -1,0 +1,14 @@
+{
+  "title": "Image Size in KB Estimator",
+  "icon": "🖼️",
+  "description": "Estimate JPG, PNG and WebP file size in KB from image width, height and quality.",
+  "category": "Image Tools",
+  "subcategory": "Size",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type image width and height in pixels.\nPick format and quality.\nPress Run to see estimated KB size.",
+  "html": "<label for=\"w\">Width (px)</label>\n<input id=\"w\" type=\"number\" value=\"1920\" min=\"1\">\n<label for=\"h\">Height (px)</label>\n<input id=\"h\" type=\"number\" value=\"1080\" min=\"1\">\n<label for=\"fmt\">Format</label>\n<select id=\"fmt\"><option value=\"jpg\">JPG</option><option value=\"png\">PNG</option><option value=\"webp\">WebP</option></select>\n<label for=\"q\">Quality (10-100, JPG/WebP)</label>\n<input id=\"q\" type=\"number\" value=\"80\" min=\"10\" max=\"100\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Estimate Size</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar w=parseFloat($('w').value),h=parseFloat($('h').value),q=parseFloat($('q').value),f=$('fmt').value;\nif(!w||!h||w<1||h<1)throw Error('Type a valid width and height.');\nif(isNaN(q)||q<10||q>100)throw Error('Quality must be 10 to 100.');\nvar px=w*h,bytes;\nif(f==='png')bytes=px*1.2;\nelse if(f==='webp')bytes=px*(0.04+q/100*0.35);\nelse bytes=px*(0.05+q/100*0.45);\nvar kb=bytes/1024,mb=kb/1024;\nstats($('out'),[['Estimated size',kb.toFixed(1)+' KB'],['In MB',mb.toFixed(3)+' MB'],['Megapixels',(px/1000000).toFixed(2)+' MP'],['Format',f.toUpperCase()+(f==='png'?' (lossless)':' quality '+q)]]);\nmsg('Estimate only. Real size depends on photo detail and colours.');\n});"
+}

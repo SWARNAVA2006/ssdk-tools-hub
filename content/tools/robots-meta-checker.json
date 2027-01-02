@@ -1,0 +1,14 @@
+{
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "css": "",
+  "title": "Robots Meta Checker",
+  "icon": "🤖",
+  "description": "Paste page HTML or a robots meta tag to check index and follow rules.",
+  "category": "SEO Tools",
+  "subcategory": "Indexing",
+  "howto": "Paste HTML head or robots meta tag.\nPress Run.\nSee if page can be indexed.",
+  "html": "<label for=\"code\">HTML or robots meta tag</label><textarea id=\"code\" rows=\"6\" placeholder=\"<meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;>\"></textarea><div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "js": "run('go',function(){var code=$('code').value;if(!code.trim()){msg('Paste HTML first.',true);return;}var m=code.match(/<meta[^>]+name=[\"']robots[\"'][^>]*>/i);var content='';if(m){var c=m[0].match(/content=[\"']([^\"']*)[\"']/i);content=c?c[1].toLowerCase():'';}var noindex=content.indexOf('noindex')>-1||/\\bnone\\b/.test(content);var nofollow=content.indexOf('nofollow')>-1||/\\bnone\\b/.test(content);stats($('out'),[['Robots tag found',m?'Yes':'No'],['Content',content||'(none)'],['Can Google index?',noindex?'NO - noindex':'Yes'],['Links followed?',nofollow?'No - nofollow':'Yes'],['Advice',noindex?'Remove noindex if this page should appear in search.':'Page is indexable.']]);msg(m?'Robots tag checked.':'No robots tag found - page is indexable by default.');});"
+}

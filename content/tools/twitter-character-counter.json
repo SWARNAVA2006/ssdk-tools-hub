@@ -1,0 +1,14 @@
+{
+  "title": "Twitter Character Counter",
+  "icon": "🐦",
+  "description": "Count characters for X (Twitter) posts and check the 280 character limit.",
+  "category": "Social Media Tools",
+  "subcategory": "X / Twitter",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type or paste your post.\nPress Run.\nStandard X posts allow 280 characters. Links usually count as 23 characters on X.",
+  "html": "<label for=\"post\">Your post</label>\n<textarea id=\"post\" rows=\"5\" placeholder=\"Type your X / Twitter post here\"></textarea>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var t = $('post').value;\n  if (!t.trim()) { msg('Type a post first.', true); return; }\n  var links = t.match(/https?:\\/\\/\\S+/g) || [];\n  var adjusted = t.length;\n  links.forEach(function(u){ adjusted += 23 - u.length; });\n  var words = t.trim().split(/\\s+/).filter(Boolean).length;\n  var hashtags = (t.match(/#[\\p{L}\\p{N}_]+/gu) || []).length;\n  var mentions = (t.match(/@[A-Za-z0-9_]+/g) || []).length;\n  var verdict = adjusted > 280 ? 'Too long for a standard post by ' + (adjusted-280) + ' characters' : 'Fits in a standard 280 character post';\n  stats($('out'), [\n    ['Characters (X counting)', adjusted + ' / 280'],\n    ['Characters left', Math.max(0, 280-adjusted)],\n    ['Raw characters typed', t.length],\n    ['Words', words],\n    ['Hashtags', hashtags],\n    ['Mentions', mentions],\n    ['Links', links.length],\n    ['Verdict', verdict]\n  ]);\n  msg('Done. Links are counted as 23 characters, as X usually does.');\n});"
+}

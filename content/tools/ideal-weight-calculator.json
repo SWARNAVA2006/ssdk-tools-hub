@@ -1,0 +1,14 @@
+{
+  "title": "Ideal Weight Calculator",
+  "icon": "🎯",
+  "description": "Find an ideal weight estimate with the Devine formula and a healthy range.",
+  "category": "Health Calculators",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Choose sex.\nEnter your height in cm.\nPress Calculate.",
+  "html": "<label for=\"sex\">Sex</label>\n<select id=\"sex\"><option value=\"male\">Male</option><option value=\"female\">Female</option></select>\n<label for=\"height\">Height (cm)</label>\n<input id=\"height\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"170\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar sex=$('sex').value,h=Number($('height').value);\nif(!(h>100&&h<250))throw Error('Enter height in cm.');\nvar inches=h/2.54,over=inches-60;\nvar devine=(sex==='male'?50:45.5)+2.3*over;\nvar hm=h/100,low=18.5*hm*hm,high=24.9*hm*hm;\nstats($('out'),[['Devine ideal weight',devine.toFixed(1)+' kg'],['Healthy BMI range',low.toFixed(1)+' - '+high.toFixed(1)+' kg']]);\nmsg('General information only, not medical advice. Healthy weight varies by body build and health. Contact a doctor for personal guidance.');});"
+}

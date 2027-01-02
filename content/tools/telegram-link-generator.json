@@ -1,0 +1,14 @@
+{
+  "title": "Telegram Link Generator",
+  "icon": "✈️",
+  "description": "Create a t.me Telegram link for a username, channel or group, plus a share link for any message.",
+  "category": "Social Media Tools",
+  "subcategory": "Link Generators",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type the Telegram username without the @ sign.\nOptionally add a message to share.\nPress Run and copy the link.",
+  "html": "<label for=\"tg-user\">Telegram username (without @)</label>\n<input id=\"tg-user\" type=\"text\" placeholder=\"yourusername\" autocomplete=\"off\">\n<label for=\"tg-msg\">Message to share (optional)</label>\n<textarea id=\"tg-msg\" rows=\"3\" placeholder=\"Check this out\"></textarea>\n<label for=\"tg-url\">Link to share with the message (optional)</label>\n<input id=\"tg-url\" type=\"url\" placeholder=\"https://example.com\" autocomplete=\"off\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var user = $('tg-user').value.trim().replace(/^@/, '');\n  var text = $('tg-msg').value.trim();\n  var url = $('tg-url').value.trim();\n  if (!/^[A-Za-z0-9_]{5,32}$/.test(user)) throw Error('Type a valid Telegram username: 5 to 32 letters, numbers or underscores, without @.');\n  var link = 'https://t.me/' + user;\n  var pairs = [['Telegram link', link], ['Username', '@' + user]];\n  if (text || url) {\n    var share = 'https://t.me/share/url?url=' + encodeURIComponent(url || link) + (text ? '&text=' + encodeURIComponent(text) : '');\n    pairs.push(['Share link', share]);\n  }\n  stats($('out'), pairs);\n  msg('Copy the link and share it. The share link lets people forward your message on Telegram.');\n});"
+}

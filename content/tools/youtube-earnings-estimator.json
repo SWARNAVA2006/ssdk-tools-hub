@@ -1,0 +1,14 @@
+{
+  "title": "YouTube Earnings Estimator",
+  "icon": "💰",
+  "description": "Estimate possible YouTube ad earnings from views and RPM range.",
+  "category": "Social Media Tools",
+  "subcategory": "YouTube",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter your monthly views.\nChoose a low and high RPM (revenue per 1000 views) in rupees or dollars.\nPress Run to see an estimated monthly and yearly range.\nThis is only a rough estimate. Real earnings depend on country, niche, season, ad types and YouTube policy.",
+  "html": "<label for=\"views\">Monthly views</label>\n<input id=\"views\" type=\"number\" min=\"0\" placeholder=\"e.g. 100000\">\n<label for=\"rpmLow\">Low RPM (per 1000 views)</label>\n<input id=\"rpmLow\" type=\"number\" min=\"0\" step=\"0.01\" value=\"30\">\n<label for=\"rpmHigh\">High RPM (per 1000 views)</label>\n<input id=\"rpmHigh\" type=\"number\" min=\"0\" step=\"0.01\" value=\"150\">\n<label for=\"cur\">Currency symbol</label>\n<select id=\"cur\"><option value=\"₹\">₹ Rupee</option><option value=\"$\">$ Dollar</option><option value=\"€\">€ Euro</option><option value=\"£\">£ Pound</option></select>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var views = parseFloat($('views').value);\n  var low = parseFloat($('rpmLow').value);\n  var high = parseFloat($('rpmHigh').value);\n  var cur = $('cur').value;\n  if (isNaN(views) || views < 0) { msg('Enter monthly views first.', true); return; }\n  if (isNaN(low) || isNaN(high) || low < 0 || high < low) { msg('Enter a valid RPM range. High RPM must be equal or higher than low RPM.', true); return; }\n  function fmt(n){ return cur + n.toLocaleString('en-IN',{maximumFractionDigits:0}); }\n  var mLow = views/1000*low, mHigh = views/1000*high;\n  stats($('out'), [\n    ['Monthly views', views.toLocaleString('en-IN')],\n    ['Estimated monthly earnings', fmt(mLow) + ' - ' + fmt(mHigh)],\n    ['Estimated yearly earnings', fmt(mLow*12) + ' - ' + fmt(mHigh*12)],\n    ['Estimated daily earnings', fmt(mLow/30) + ' - ' + fmt(mHigh/30)],\n    ['Views needed for ' + cur + '10,000/month (mid RPM)', Math.ceil(10000/((low+high)/2)*1000).toLocaleString('en-IN')]\n  ]);\n  msg('Estimate only. Real YouTube earnings vary by audience country, niche, season and monetisation status. Not financial advice.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "css": "",
+  "title": "CSS Animation Generator",
+  "icon": "🎬",
+  "description": "Create CSS keyframe animations: fade, slide, bounce, spin and pulse.",
+  "category": "Developer Tools",
+  "subcategory": "CSS",
+  "howto": "Pick animation, duration and timing.\nPress Run.\nCopy CSS.",
+  "html": "<label for=\"anim\">Animation</label><select id=\"anim\"><option value=\"fade\">Fade in</option><option value=\"slide\">Slide up</option><option value=\"bounce\">Bounce</option><option value=\"spin\">Spin</option><option value=\"pulse\">Pulse</option></select><label for=\"dur\">Duration (seconds)</label><input id=\"dur\" type=\"number\" min=\"0.1\" max=\"10\" step=\"0.1\" value=\"1\"><label for=\"timing\">Timing</label><select id=\"timing\"><option>ease</option><option>linear</option><option>ease-in-out</option><option>ease-out</option></select><label for=\"iter\">Repeat</label><select id=\"iter\"><option value=\"1\">Once</option><option value=\"infinite\">Infinite</option></select><div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "js": "run('go',function(){var a=$('anim').value,d=Math.max(0.1,parseFloat($('dur').value)||1),t=$('timing').value,it=$('iter').value;var frames={fade:'from { opacity: 0; } to { opacity: 1; }',slide:'from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; }',bounce:'0%,100% { transform: translateY(0); } 50% { transform: translateY(-24px); }',spin:'from { transform: rotate(0deg); } to { transform: rotate(360deg); }',pulse:'0%,100% { transform: scale(1); } 50% { transform: scale(1.12); }'};var css='@keyframes '+a+' {\\n  '+frames[a]+'\\n}\\n.animated {\\n  animation: '+a+' '+d+'s '+t+' '+it+';\\n}';stats($('out'),[['Animation',a],['Duration',d+'s'],['Timing',t]]);var demo=document.createElement('div');demo.textContent='Preview';demo.style.cssText='background:var(--s-brand,#2563eb);color:#fff;border-radius:12px;padding:22px;text-align:center;font-weight:900;margin:12px 0';var st=document.createElement('style');st.textContent=css;$('out').appendChild(st);$('out').appendChild(demo);demo.classList.add('animated');var pre=document.createElement('pre');pre.textContent=css;pre.style.cssText='white-space:pre-wrap;background:var(--s-bg);padding:12px;border-radius:12px';$('out').appendChild(pre);var b=document.createElement('button');b.className='btn';b.textContent='Copy CSS';b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(css);msg('CSS copied.');};$('out').appendChild(b);msg('Done.');});"
+}

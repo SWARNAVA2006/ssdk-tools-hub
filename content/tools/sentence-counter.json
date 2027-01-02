@@ -1,0 +1,14 @@
+{
+  "title": "Sentence Counter",
+  "icon": "🔤",
+  "description": "Count sentences, words, characters and average sentence length in your text.",
+  "category": "Text Tools",
+  "subcategory": "Text Analysis",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste or type your text.\nPress Count.\nSee sentences, words, characters and average lengths.",
+  "html": "<label for=\"text\">Your text</label>\n<textarea id=\"text\" rows=\"7\" placeholder=\"Paste your text here. Each sentence ends with a full stop!\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Count</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var t = $('text').value;\n  if (!t.trim()) throw Error('Paste or type some text first.');\n  var sentences = t.split(/[.!?]+/).map(function(s){return s.trim();}).filter(Boolean);\n  var words = t.trim().split(/\\s+/).filter(Boolean);\n  var chars = t.length;\n  var charsNoSpace = t.replace(/\\s/g,'').length;\n  var avgWords = sentences.length ? words.length / sentences.length : 0;\n  var avgChars = words.length ? charsNoSpace / words.length : 0;\n  var longest = sentences.reduce(function(a,s){return s.split(/\\s+/).length > a.split(/\\s+/).length ? s : a;}, sentences[0] || '');\n  stats($('out'), [\n    ['Sentences', sentences.length.toLocaleString('en-IN')],\n    ['Words', words.length.toLocaleString('en-IN')],\n    ['Characters', chars.toLocaleString('en-IN')],\n    ['Characters (no spaces)', charsNoSpace.toLocaleString('en-IN')],\n    ['Average words per sentence', avgWords.toFixed(1)],\n    ['Average characters per word', avgChars.toFixed(1)],\n    ['Longest sentence (words)', longest ? longest.split(/\\s+/).length : 0]\n  ]);\n  msg('Done. Shorter sentences are usually easier to read.');\n});"
+}

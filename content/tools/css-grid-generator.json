@@ -1,0 +1,14 @@
+{
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "css": "",
+  "title": "CSS Grid Generator",
+  "icon": "▦",
+  "description": "Build CSS grid code with columns, rows and gap, with live demo.",
+  "category": "Developer Tools",
+  "subcategory": "CSS",
+  "howto": "Set columns, rows and gap.\nPress Run.\nCopy CSS.",
+  "html": "<label for=\"cols\">Columns</label><input id=\"cols\" type=\"number\" min=\"1\" max=\"12\" value=\"3\"><label for=\"rows\">Rows</label><input id=\"rows\" type=\"number\" min=\"1\" max=\"12\" value=\"2\"><label for=\"gap\">Gap (px)</label><input id=\"gap\" type=\"number\" min=\"0\" max=\"100\" value=\"12\"><div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "js": "run('go',function(){var c=Math.max(1,Math.min(12,parseInt($('cols').value,10)||3)),r=Math.max(1,Math.min(12,parseInt($('rows').value,10)||2)),g=Math.max(0,parseInt($('gap').value,10)||0);var css='.grid-box {\\n  display: grid;\\n  grid-template-columns: repeat('+c+', 1fr);\\n  grid-template-rows: repeat('+r+', 1fr);\\n  gap: '+g+'px;\\n}';stats($('out'),[['Columns',c],['Rows',r],['Gap',g+'px'],['Cells',c*r]]);var demo=document.createElement('div');demo.style.cssText='display:grid;grid-template-columns:repeat('+c+',1fr);gap:'+g+'px;margin:12px 0';for(var i=1;i<=c*r;i++){var d=document.createElement('div');d.textContent=i;d.style.cssText='background:var(--s-brand,#2563eb);color:#fff;border-radius:10px;padding:16px;text-align:center;font-weight:900';demo.appendChild(d);}$('out').appendChild(demo);var pre=document.createElement('pre');pre.textContent=css;pre.style.cssText='white-space:pre-wrap;background:var(--s-bg);padding:12px;border-radius:12px';$('out').appendChild(pre);var b=document.createElement('button');b.className='btn';b.textContent='Copy CSS';b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(css);msg('CSS copied.');};$('out').appendChild(b);msg('Done.');});"
+}

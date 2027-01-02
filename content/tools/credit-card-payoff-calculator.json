@@ -1,0 +1,14 @@
+{
+  "title": "Credit Card Payoff Calculator",
+  "icon": "💳",
+  "description": "See how long it takes to clear a credit card balance and how much interest you pay.",
+  "category": "Finance Tools",
+  "subcategory": "Credit Cards",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter card balance, yearly interest rate and monthly payment.\nPress Run to see months to clear and total interest.\nPaying more than the minimum clears the card much faster.",
+  "html": "<label for=\"balance\">Card balance (₹)</label>\n<input id=\"balance\" type=\"number\" min=\"1\" step=\"any\" value=\"50000\">\n<label for=\"rate\">Interest rate per year (%)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"0.1\" value=\"42\">\n<label for=\"pay\">Monthly payment (₹)</label>\n<input id=\"pay\" type=\"number\" min=\"1\" step=\"any\" value=\"5000\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var bal=Number($('balance').value), rate=Number($('rate').value), pay=Number($('pay').value);\n  if(!(bal>0)||!(rate>=0)||!(pay>0)){msg('Check balance, rate and monthly payment.',true);return;}\n  var r=rate/1200;\n  if(pay<=bal*r){msg('Payment does not cover monthly interest. Increase the payment.',true);return;}\n  var months=0, interest=0, total=0;\n  while(bal>0.01 && months<600){\n    var it=bal*r; interest+=it; bal+=it;\n    var p=Math.min(pay,bal); bal-=p; total+=p; months++;\n  }\n  var fmt=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};\n  stats($('out'),[\n    ['Months to clear', months+' months ('+(months/12).toFixed(1)+' years)'],\n    ['Total interest', fmt(interest)],\n    ['Total paid', fmt(total)],\n    ['Interest as % of balance', (interest/Number($('balance').value)*100).toFixed(1)+'%']\n  ]);\n  msg('Estimate only; assumes no new spending and payment on time every month.');\n});"
+}

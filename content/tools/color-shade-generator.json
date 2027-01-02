@@ -1,0 +1,14 @@
+{
+  "title": "Color Shade Generator",
+  "icon": "🎨",
+  "description": "Make lighter tints and darker shades of any hex colour, with copy-ready codes.",
+  "category": "Color Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Pick or type a hex colour.\nPress Run to see tints and shades with their hex codes.",
+  "html": "<label for=\"hex\">Hex colour</label>\n<input id=\"hex\" type=\"text\" value=\"#2563eb\" placeholder=\"#2563eb\">\n<label for=\"picker\">Or pick a colour</label>\n<input id=\"picker\" type=\"color\" value=\"#2563eb\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "$('picker').addEventListener('input',function(){$('hex').value=$('picker').value;});\nfunction parseHex(s){s=s.trim().replace(/^#/,'');if(/^[0-9a-f]{3}$/i.test(s))s=s.split('').map(function(c){return c+c}).join('');if(!/^[0-9a-f]{6}$/i.test(s))throw Error('Enter a valid hex colour like #2563eb.');return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];}\nfunction toHex(rgb){return '#'+rgb.map(function(v){return Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')}).join('');}\nrun('go',function(){\n  var rgb=parseHex($('hex').value);\n  var rows=[['Base colour',toHex(rgb)]];\n  [0.9,0.75,0.6,0.45,0.3,0.15].forEach(function(f){\n    rows.push(['Tint '+Math.round(f*100)+'%',toHex(rgb.map(function(v){return v+(255-v)*f}))]);});\n  [0.15,0.3,0.45,0.6,0.75,0.9].forEach(function(f){\n    rows.push(['Shade '+Math.round(f*100)+'%',toHex(rgb.map(function(v){return v*(1-f)}))]);});\n  stats($('out'),rows);\n  msg('Copy any hex code into your design. Tints mix in white; shades mix in black.');\n});"
+}

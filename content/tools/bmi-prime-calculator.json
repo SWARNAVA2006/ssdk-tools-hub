@@ -1,0 +1,14 @@
+{
+  "title": "BMI Prime Calculator",
+  "icon": "⚖️",
+  "description": "Compare your BMI with the upper healthy limit of 25 using BMI Prime.",
+  "category": "Health Calculators",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter your weight and height, or your BMI directly.\nPress Calculate.\nBMI Prime below 1.0 means BMI under 25.",
+  "html": "<label for=\"weight\">Weight (kg)</label>\n<input id=\"weight\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"70\">\n<label for=\"height\">Height (cm)</label>\n<input id=\"height\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"170\">\n<label for=\"bmi\">Or BMI directly (optional)</label>\n<input id=\"bmi\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"24.2\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar bmi=Number($('bmi').value);\nif(!bmi){var w=Number($('weight').value),h=Number($('height').value)/100;\nif(!(w>0&&h>0))throw Error('Enter weight and height, or your BMI.');\nbmi=w/(h*h);}\nif(!(bmi>0&&bmi<100))throw Error('Enter a valid BMI.');\nvar prime=bmi/25;\nvar note=prime<0.74?'Below the usual healthy BMI range':prime<1?'Within the usual healthy BMI range':'Above the usual healthy BMI range';\nstats($('out'),[['BMI',bmi.toFixed(2)],['BMI Prime',prime.toFixed(3)],['Meaning',note]]);\nmsg('General information only, not medical advice. BMI does not measure body fat directly. Contact a doctor for personal guidance.');});"
+}

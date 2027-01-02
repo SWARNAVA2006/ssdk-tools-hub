@@ -1,0 +1,14 @@
+{
+  "title": "Reading Level Checker",
+  "icon": "📖",
+  "description": "Check how easy your English text is to read with Flesch Reading Ease and grade level.",
+  "category": "Text Tools",
+  "subcategory": "Text Analysis",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Paste English text (a few sentences work best).\nPress Run.\nHigher Reading Ease score means easier text.",
+  "html": "<label for=\"txt\">Your text</label>\n<textarea id=\"txt\" rows=\"7\" placeholder=\"Paste a paragraph or article here...\"></textarea>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var t=$('txt').value.trim();var words=t.match(/[A-Za-z']+/g)||[];var sents=t.split(/[.!?]+/).filter(function(s){return s.trim().length>0;});if(words.length<20||!sents.length){msg('Paste at least about 20 words for a useful score.',true);return;}function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]e|ed|es)$/,'').replace(/^y/,'');var m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1;}var syll=0,complex=0;words.forEach(function(w){var s=syl(w);syll+=s;if(s>=3)complex++;});var asl=words.length/sents.length,asw=syll/words.length;var ease=206.835-1.015*asl-84.6*asw;ease=Math.max(0,Math.min(100,ease));var grade=0.39*asl+11.8*asw-15.59;grade=Math.max(0,grade);var label=ease>=80?'Very easy':ease>=70?'Easy':ease>=60?'Fairly easy':ease>=50?'Standard':ease>=40?'Fairly difficult':ease>=30?'Difficult':'Very difficult';stats($('out'),[['Flesch Reading Ease',ease.toFixed(1)+' / 100'],['Reading level',label],['Grade level (approx.)',grade.toFixed(1)],['Words',words.length],['Sentences',sents.length],['Average words per sentence',asl.toFixed(1)],['Average syllables per word',asw.toFixed(2)],['Complex words (3+ syllables)',complex]]);msg('Aim for 60-80 for general readers. Shorter sentences raise the score.');});"
+}

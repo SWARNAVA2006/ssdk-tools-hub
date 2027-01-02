@@ -1,0 +1,14 @@
+{
+  "title": "Border Radius Generator",
+  "icon": "⬜",
+  "description": "Make CSS border-radius values with a live preview box.",
+  "category": "Developer Tools",
+  "subcategory": "CSS",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Set the four corner sizes.\nPress Run.\nCopy the CSS code.",
+  "html": "<label for=\"tl\">Top-left (px)</label>\n<input id=\"tl\" type=\"number\" value=\"24\" min=\"0\">\n<label for=\"tr\">Top-right (px)</label>\n<input id=\"tr\" type=\"number\" value=\"24\" min=\"0\">\n<label for=\"br\">Bottom-right (px)</label>\n<input id=\"br\" type=\"number\" value=\"24\" min=\"0\">\n<label for=\"bl\">Bottom-left (px)</label>\n<input id=\"bl\" type=\"number\" value=\"24\" min=\"0\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate CSS</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar v=['tl','tr','br','bl'].map(function(id){var n=Number($(id).value);if(isNaN(n)||n<0)throw Error('Corner sizes must be 0 or more.');return n});\nvar css='border-radius: '+v.join('px ')+'px;';\n$('out').innerHTML='<div style=\"height:140px;background:linear-gradient(135deg,#2563eb,#06b6d4);'+css+'\"></div><pre>'+css+'</pre>';\nmsg('CSS ready to copy.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Print DPI Calculator",
+  "icon": "🖨️",
+  "description": "Find print size in inches and cm from pixels and DPI, or pixels needed for a print.",
+  "category": "Image Tools",
+  "subcategory": "Print",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type image width and height in pixels.\nPick DPI (300 for print, 72 for screen).\nPress Run.",
+  "html": "<label for=\"w\">Width (px)</label>\n<input id=\"w\" type=\"number\" value=\"3000\" min=\"1\">\n<label for=\"h\">Height (px)</label>\n<input id=\"h\" type=\"number\" value=\"2000\" min=\"1\">\n<label for=\"dpi\">DPI</label>\n<select id=\"dpi\"><option value=\"72\">72 (screen)</option><option value=\"150\">150 (draft print)</option><option value=\"300\" selected>300 (photo print)</option><option value=\"600\">600 (sharp print)</option></select>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate Print Size</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar w=parseFloat($('w').value),h=parseFloat($('h').value),d=parseFloat($('dpi').value);\nif(!w||!h||w<1||h<1)throw Error('Type image width and height in pixels.');\nvar iw=w/d,ih=h/d;\nstats($('out'),[['Print size',iw.toFixed(2)+' x '+ih.toFixed(2)+' inches'],['In cm',(iw*2.54).toFixed(1)+' x '+(ih*2.54).toFixed(1)+' cm'],['DPI',d],['Quality note',d>=300?'Sharp photo print':d>=150?'OK for posters':'Screen only, blurry in print']]);\nmsg('For a 4x6 inch photo at 300 DPI you need 1200 x 1800 px.');\n});"
+}

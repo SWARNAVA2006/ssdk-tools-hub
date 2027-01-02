@@ -1,0 +1,14 @@
+{
+  "title": "Text to Emoji",
+  "icon": "😊",
+  "description": "Turn simple words like love, cat, sun and happy into emojis in your text.",
+  "category": "Text Tools",
+  "subcategory": "Text Converters",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Type a short sentence.\nPress Convert.\nKnown words become emojis; other words stay as they are.",
+  "html": "<label for=\"text\">Your text</label>\n<textarea id=\"text\" rows=\"5\" placeholder=\"I love my cat and the sun makes me happy\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Convert</button></div>",
+  "css": "",
+  "js": "var EMOJI = {\n  love:'\\u2764\\uFE0F', heart:'\\u2764\\uFE0F', happy:'\\uD83D\\uDE0A', sad:'\\uD83D\\uDE22',\n  smile:'\\uD83D\\uDE04', laugh:'\\uD83D\\uDE02', cat:'\\uD83D\\uDC31', dog:'\\uD83D\\uDC36',\n  sun:'\\u2600\\uFE0F', moon:'\\uD83C\\uDF19', star:'\\u2B50', fire:'\\uD83D\\uDD25',\n  water:'\\uD83D\\uDCA7', rain:'\\uD83C\\uDF27\\uFE0F', flower:'\\uD83C\\uDF38', tree:'\\uD83C\\uDF33',\n  food:'\\uD83C\\uDF54', pizza:'\\uD83C\\uDF55', cake:'\\uD83C\\uDF82', tea:'\\uD83C\\uDF75',\n  coffee:'\\u2615', music:'\\uD83C\\uDFB5', book:'\\uD83D\\uDCDA', school:'\\uD83C\\uDFEB',\n  home:'\\uD83C\\uDFE0', car:'\\uD83D\\uDE97', phone:'\\uD83D\\uDCF1', money:'\\uD83D\\uDCB0',\n  gift:'\\uD83C\\uDF81', party:'\\uD83C\\uDF89', king:'\\uD83D\\uDC51', queen:'\\uD83D\\uDC51',\n  baby:'\\uD83D\\uDC76', friend:'\\uD83E\\uDD1D', friends:'\\uD83E\\uDD1D', india:'\\uD83C\\uDDEE\\uD83C\\uDDF3',\n  cricket:'\\uD83C\\uDFCF', football:'\\u26BD', movie:'\\uD83C\\uDFAC', photo:'\\uD83D\\uDCF8',\n  good:'\\uD83D\\uDC4D', bad:'\\uD83D\\uDC4E', ok:'\\uD83D\\uDC4C', thanks:'\\uD83D\\uDE4F',\n  please:'\\uD83D\\uDE4F', cool:'\\uD83D\\uDE0E', hot:'\\uD83E\\uDD75', cold:'\\uD83E\\uDD76',\n  sleep:'\\uD83D\\uDE34', work:'\\uD83D\\uDCBC', idea:'\\uD83D\\uDCA1', time:'\\u23F0'\n};\nrun('go', function () {\n  var t = $('text').value.trim();\n  if (!t) throw Error('Type a short sentence first.');\n  var replaced = 0;\n  var out = t.replace(/[A-Za-z]+/g, function(word){\n    var emoji = EMOJI[word.toLowerCase()];\n    if (emoji) { replaced++; return emoji; }\n    return word;\n  });\n  stats($('out'), [\n    ['Emoji text', out],\n    ['Words replaced', replaced]\n  ]);\n  msg(replaced ? 'Done. Copy the emoji text above.' : 'No known words found. Try words like love, cat, sun or happy.');\n});"
+}

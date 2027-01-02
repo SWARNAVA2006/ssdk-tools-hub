@@ -1,0 +1,14 @@
+{
+  "title": "Discount Percentage Calculator",
+  "icon": "🏷️",
+  "description": "Find discount percentage and amount saved from MRP and selling price.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter MRP / original price.\nEnter selling price.\nPress Calculate.",
+  "html": "<label for=\"mrp\">MRP / original price (₹)</label>\n<input id=\"mrp\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"1000\">\n<label for=\"sell\">Selling price (₹)</label>\n<input id=\"sell\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"750\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nfunction num(id,label,min){var t=$(id).value.trim();var v=Number(t);if(t===''||!isFinite(v)||v<min)throw Error('Enter a valid '+label+'.');return v;}\nrun('go',function(){\nvar mrp=num('mrp','MRP',0.000001),sell=num('sell','selling price',0);\nif(sell>mrp)throw Error('Selling price is higher than MRP, so there is no discount.');\nvar off=mrp-sell,pct=off/mrp*100;\nstats($('out'),[['Discount',pct.toFixed(2)+'%'],['You save',money(off)],['You pay',money(sell)],['MRP',money(mrp)]]);\nmsg('Done.');});"
+}

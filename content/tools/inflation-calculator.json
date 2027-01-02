@@ -1,0 +1,14 @@
+{
+  "title": "Inflation Calculator",
+  "icon": "📉",
+  "description": "See what money will be worth in future and how much you will need.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter an amount.\nEnter the inflation rate and number of years.\nPress Calculate to see future value needed and purchasing power.",
+  "html": "<label for=\"amt\">Amount today (₹)</label>\n<input id=\"amt\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"100000\">\n<label for=\"rate\">Inflation rate (% per year)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" max=\"30\" step=\"any\" inputmode=\"decimal\" value=\"6\">\n<label for=\"yrs\">Years</label>\n<input id=\"yrs\" type=\"number\" min=\"0\" max=\"100\" step=\"any\" inputmode=\"decimal\" placeholder=\"10\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go', function () {\n  var amt = Number($('amt').value), rate = Number($('rate').value), yrs = Number($('yrs').value);\n  if (!isFinite(amt) || amt <= 0) throw Error('Enter an amount above 0.');\n  if (!isFinite(rate) || rate < 0 || rate > 30) throw Error('Enter inflation from 0 to 30 percent.');\n  if (!isFinite(yrs) || yrs < 0 || yrs > 100) throw Error('Enter years from 0 to 100.');\n  var f = Math.pow(1 + rate / 100, yrs);\n  stats($('out'), [\n    ['You will need in ' + yrs + ' years', money(amt * f)],\n    ['Extra amount needed', money(amt * f - amt)],\n    ['Purchasing power of ' + money(amt) + ' then', money(amt / f) + ' in today\\'s value'],\n    ['Value lost to inflation', money(amt - amt / f)]\n  ]);\n  msg('Estimate with a fixed inflation rate. Actual inflation changes every year.');\n});"
+}

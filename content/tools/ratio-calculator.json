@@ -1,0 +1,14 @@
+{
+  "title": "Ratio Calculator",
+  "icon": "⚖️",
+  "description": "Simplify a ratio and split an amount in a given ratio.",
+  "category": "Utility Tools",
+  "subcategory": "Math",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter ratio A and B.\nOptionally enter total to split.\nPress Run.",
+  "html": "<label for=\"ra\">Ratio A</label>\n<input id=\"ra\" type=\"number\" step=\"any\" placeholder=\"e.g. 3\">\n<label for=\"rb\">Ratio B</label>\n<input id=\"rb\" type=\"number\" step=\"any\" placeholder=\"e.g. 2\">\n<label for=\"total\">Total to split (optional)</label>\n<input id=\"total\" type=\"number\" step=\"any\" placeholder=\"e.g. 1000\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var a=parseFloat($('ra').value),b=parseFloat($('rb').value),t=parseFloat($('total').value);if(isNaN(a)||isNaN(b)||a<=0||b<=0){msg('Enter positive ratio values.',true);return;}function gcd(x,y){return y?gcd(y,x%y):x}var g=(Number.isInteger(a)&&Number.isInteger(b))?gcd(a,b):1;var pairs=[['Simplified ratio',(a/g)+' : '+(b/g)],['A share %',(a/(a+b)*100).toFixed(2)+'%'],['B share %',(b/(a+b)*100).toFixed(2)+'%']];if(!isNaN(t)){pairs.push(['A gets',(t*a/(a+b)).toFixed(2)]);pairs.push(['B gets',(t*b/(a+b)).toFixed(2)]);}stats($('out'),pairs);msg('Done.');});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Fuel Average Calculator",
+  "icon": "⛽",
+  "description": "Calculate vehicle fuel average in km per litre from distance travelled and fuel used.",
+  "category": "Utility Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter distance travelled in km.\nEnter fuel used in litres.\nOptionally enter fuel price.\nPress Calculate.",
+  "html": "<label for=\"km\">Distance travelled (km)</label>\n<input id=\"km\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"300\">\n<label for=\"litres\">Fuel used (litres)</label>\n<input id=\"litres\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"10\">\n<label for=\"price\">Fuel price per litre (₹, optional)</label>\n<input id=\"price\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"100\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nfunction num(id,label,min){var t=$(id).value.trim();var v=Number(t);if(t===''||!isFinite(v)||v<min)throw Error('Enter a valid '+label+'.');return v;}\nrun('go',function(){\nvar km=num('km','distance in km',0.000001),l=num('litres','fuel in litres',0.000001);\nvar avg=km/l,pairs=[['Fuel average',avg.toFixed(2)+' km/l'],['Fuel per 100 km',(100/avg).toFixed(2)+' litres']];\nvar pt=$('price').value.trim();\nif(pt!==''){var p=num('price','fuel price',0);pairs.push(['Fuel cost for trip',money(l*p)]);pairs.push(['Cost per km',money(p/avg)]);}\nstats($('out'),pairs);\nmsg('Done. Average varies with traffic, load and driving style.');});"
+}

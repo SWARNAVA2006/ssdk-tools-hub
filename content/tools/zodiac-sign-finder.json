@@ -1,0 +1,14 @@
+{
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "css": "",
+  "title": "Zodiac Sign Finder",
+  "icon": "♈",
+  "description": "Find your zodiac sign from your date of birth.",
+  "category": "Utility Tools",
+  "howto": "Pick your date of birth.\nPress Find my sign.\nSee your zodiac sign and its date range.",
+  "html": "<label for=\"dob\">Date of birth</label>\n<input id=\"dob\" type=\"date\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Find my sign</button></div>",
+  "js": "run('go',function(){\nvar v=$('dob').value;\nif(!v)throw Error('Pick your date of birth first.');\nvar p=v.split('-');var m=Number(p[1]),day=Number(p[2]);\nvar signs=[\n['♑ Capricorn','Dec 22 - Jan 19',12,22],['♒ Aquarius','Jan 20 - Feb 18',1,20],\n['♓ Pisces','Feb 19 - Mar 20',2,19],['♈ Aries','Mar 21 - Apr 19',3,21],\n['♉ Taurus','Apr 20 - May 20',4,20],['♊ Gemini','May 21 - Jun 20',5,21],\n['♋ Cancer','Jun 21 - Jul 22',6,21],['♌ Leo','Jul 23 - Aug 22',7,23],\n['♍ Virgo','Aug 23 - Sep 22',8,23],['♎ Libra','Sep 23 - Oct 22',9,23],\n['♏ Scorpio','Oct 23 - Nov 21',10,23],['♐ Sagittarius','Nov 22 - Dec 21',11,22]];\nvar cur=signs[0];\nfor(var i=0;i<signs.length;i++){\n var s=signs[i];\n if(m>s[2]||(m===s[2]&&day>=s[3]))cur=s;\n}\nstats($('out'),[['Your zodiac sign',cur[0]],['Date range',cur[1]]]);\nmsg('For fun only. Zodiac signs are tradition and entertainment, not science.');\n});"
+}

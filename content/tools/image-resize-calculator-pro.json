@@ -1,0 +1,14 @@
+{
+  "title": "Image Resize Calculator Pro",
+  "icon": "📐",
+  "description": "Calculate new image width or height while keeping the same aspect ratio.",
+  "category": "Image Tools",
+  "subcategory": "Resize",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type original width and height.\nType new width or new height (leave one empty).\nPress Run.",
+  "html": "<label for=\"ow\">Original width (px)</label>\n<input id=\"ow\" type=\"number\" value=\"1920\" min=\"1\">\n<label for=\"oh\">Original height (px)</label>\n<input id=\"oh\" type=\"number\" value=\"1080\" min=\"1\">\n<label for=\"nw\">New width (px, optional)</label>\n<input id=\"nw\" type=\"number\" value=\"1280\" min=\"1\">\n<label for=\"nh\">New height (px, optional)</label>\n<input id=\"nh\" type=\"number\" min=\"1\" placeholder=\"Leave empty to calculate\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate Size</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar ow=parseFloat($('ow').value),oh=parseFloat($('oh').value),nw=parseFloat($('nw').value),nh=parseFloat($('nh').value);\nif(!ow||!oh||ow<1||oh<1)throw Error('Type original width and height.');\nif(!nw&&!nh)throw Error('Type new width or new height.');\nvar r=ow/oh;\nif(nw&&!nh)nh=nw/r; else if(nh&&!nw)nw=nh*r;\nvar scale=(nw/ow*100).toFixed(1);\nfunction gcd(a,b){return b?gcd(b,a%b):a} var g=gcd(Math.round(ow),Math.round(oh));\nstats($('out'),[['New size',Math.round(nw)+' x '+Math.round(nh)+' px'],['Aspect ratio',(ow/g)+':'+(oh/g)],['Scale',scale+'%'],['Megapixels',(nw*nh/1000000).toFixed(2)+' MP']]);\nmsg('Aspect ratio kept, image will not stretch.');\n});"
+}

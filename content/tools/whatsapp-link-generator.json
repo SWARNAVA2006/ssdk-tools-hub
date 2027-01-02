@@ -1,0 +1,14 @@
+{
+  "title": "WhatsApp Link Generator",
+  "icon": "💬",
+  "description": "Create a free wa.me WhatsApp chat link with a pre-filled message. No sign-up, runs in your browser.",
+  "category": "Social Media Tools",
+  "subcategory": "Link Generators",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type the WhatsApp number with country code, for example 919876543210.\nWrite an optional pre-filled message.\nPress Run and copy the link.",
+  "html": "<label for=\"wa-num\">WhatsApp number with country code</label>\n<input id=\"wa-num\" type=\"tel\" placeholder=\"919876543210\" autocomplete=\"off\">\n<label for=\"wa-msg\">Pre-filled message (optional)</label>\n<textarea id=\"wa-msg\" rows=\"3\" placeholder=\"Hi, I want to know more\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var num = $('wa-num').value.replace(/[^0-9]/g, '');\n  var text = $('wa-msg').value.trim();\n  if (num.length < 7 || num.length > 15) throw Error('Type a valid number with country code, digits only, for example 919876543210.');\n  var link = 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');\n  stats($('out'), [\n    ['WhatsApp link', link],\n    ['Number', '+' + num],\n    ['Message', text || 'No message']\n  ]);\n  msg('Copy the link and share it anywhere. Anyone who taps it opens a WhatsApp chat with this number.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Study Hours Calculator",
+  "icon": "📚",
+  "description": "Calculate daily study hours needed before exam.",
+  "category": "Utility Tools",
+  "subcategory": "Study",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter subjects, hours per subject, days left.\nPress Run.",
+  "html": "<label for=\"subs\">Number of subjects</label><input id=\"subs\" type=\"number\" min=\"1\" value=\"5\">\n<label for=\"per\">Hours needed per subject</label><input id=\"per\" type=\"number\" min=\"1\" value=\"20\">\n<label for=\"days\">Days left for exam</label><input id=\"days\" type=\"number\" min=\"1\" value=\"30\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var s=Number($('subs').value),p=Number($('per').value),d=Number($('days').value);\nif(s<=0||p<=0||d<=0)throw Error('Enter subjects, hours and days.');\nvar total=s*p,daily=total/d;\nstats($('out'),[['Total study hours',total+' hours'],['Daily study needed',daily.toFixed(1)+' hours/day'],['Weekly study',(daily*7).toFixed(1)+' hours/week'],['Advice',daily>10?'Very heavy. Start now and reduce scope.':daily>6?'Heavy but possible with breaks.':'Manageable plan.']]);\nmsg('Done. Revise regularly, sleep well before exam.');});"
+}

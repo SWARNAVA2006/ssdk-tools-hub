@@ -1,0 +1,14 @@
+{
+  "title": "Tax Slab Calculator",
+  "icon": "🧾",
+  "description": "Estimate income tax with editable slabs. Simple estimate only, not tax advice.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter yearly income.\nCheck or edit the slab table (limit:rate% per line).\nPress Calculate.",
+  "html": "<label for=\"income\">Yearly income (₹)</label>\n<input id=\"income\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"1200000\">\n<label for=\"slabs\">Tax slabs, one per line as limit:rate% (editable)</label>\n<textarea id=\"slabs\" rows=\"6\">400000:0\n800000:5\n1200000:10\n1600000:15\n2000000:20\n2400000:25\n999999999:30</textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go',function(){\nvar t=$('income').value.trim(),income=Number(t);\nif(t===''||!isFinite(income)||income<0)throw Error('Enter a valid yearly income.');\nvar lines=$('slabs').value.split('\\n').map(function(s){return s.trim()}).filter(Boolean);\nvar slabs=lines.map(function(line){var p=line.split(':');var limit=Number(p[0]),rate=Number(p[1]);\nif(!isFinite(limit)||limit<=0||!isFinite(rate)||rate<0||rate>100)throw Error('Slab lines must look like 800000:5');\nreturn [limit,rate];});\nslabs.sort(function(a,b){return a[0]-b[0]});\nvar tax=0,prev=0,rows=[];\nfor(var i=0;i<slabs.length;i++){\nvar limit=slabs[i][0],rate=slabs[i][1];\nvar taxable=Math.max(0,Math.min(income,limit)-prev);\nif(taxable>0){var amt=taxable*rate/100;tax+=amt;\nrows.push(['₹'+prev.toLocaleString('en-IN')+' - ₹'+Math.min(income,limit).toLocaleString('en-IN')+' @ '+rate+'%',money(amt)]);}\nprev=limit;if(income<=limit)break;}\nrows.push(['Estimated tax',money(tax)]);\nrows.push(['Effective rate',(income>0?(tax/income*100):0).toFixed(2)+'%']);\nrows.push(['Income after tax',money(income-tax)]);\nstats($('out'),rows);\nmsg('Estimate only, not tax advice. Rebate, cess, deductions and regime rules are not included. Slabs above are editable - check current official slabs before filing.');});"
+}

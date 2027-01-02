@@ -1,0 +1,14 @@
+{
+  "title": "Text to Handwriting Style",
+  "icon": "✍️",
+  "description": "Turn typed text into a handwriting-style preview on lined paper, in your browser.",
+  "category": "Text Tools",
+  "subcategory": "Writing",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type or paste your text.\nChoose a handwriting style, size, ink colour and paper.\nPress Run to see the preview.\nStyles use fonts already on your device, so the look can vary by phone or computer.",
+  "html": "<label for=\"text\">Your text</label>\n<textarea id=\"text\" rows=\"5\" placeholder=\"Write something nice...\">Dear friend, thank you for everything!</textarea>\n<label for=\"style\">Handwriting style</label>\n<select id=\"style\">\n<option value=\"'Segoe Script','Brush Script MT',cursive\">Cursive script</option>\n<option value=\"'Comic Sans MS','Comic Neue',cursive\">Casual hand</option>\n<option value=\"'Bradley Hand','Segoe Print',cursive\">Neat hand</option>\n<option value=\"'Lucida Handwriting','Apple Chancery',cursive\">Fancy hand</option>\n</select>\n<label for=\"size\">Text size (px)</label>\n<input id=\"size\" type=\"number\" min=\"16\" max=\"64\" step=\"1\" value=\"30\">\n<label for=\"ink\">Ink colour</label>\n<input id=\"ink\" type=\"color\" value=\"#1e3a8a\">\n<label for=\"paper\">Paper</label>\n<select id=\"paper\"><option value=\"lined\">Lined notebook</option><option value=\"plain\">Plain white</option><option value=\"cream\">Cream</option></select>\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var text = $('text').value.trim();\n  if (!text) { msg('Type some text first.', true); return; }\n  var size = Math.min(64, Math.max(16, Number($('size').value) || 30));\n  var paper = $('paper').value;\n  var bg = paper === 'cream' ? '#fff8e1' : '#ffffff';\n  var lines = paper === 'lined' ? 'repeating-linear-gradient(#ffffff 0 ' + (size * 1.5 - 1) + 'px, #c7d7f5 ' + (size * 1.5 - 1) + 'px ' + (size * 1.5) + 'px)' : bg;\n  stats($('out'), [['Characters', text.length], ['Words', text.split(/\\s+/).length], ['Style size', size + ' px']]);\n  var p = document.createElement('div');\n  p.textContent = text;\n  p.style.cssText = 'margin-top:14px;padding:22px;border:1px solid #d7deea;border-radius:14px;white-space:pre-wrap;word-break:break-word;line-height:1.5;background:' + lines + ';font-family:' + $('style').value + ';font-size:' + size + 'px;color:' + $('ink').value;\n  $('out').appendChild(p);\n  msg('Done. Take a screenshot to save the handwriting preview.');\n});"
+}

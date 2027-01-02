@@ -1,0 +1,14 @@
+{
+  "title": "Emergency Fund Calculator",
+  "icon": "🛟",
+  "description": "Work out how much emergency fund you need and how much to save monthly.",
+  "category": "Finance Tools",
+  "subcategory": "Savings",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter monthly expenses and how many months of cover you want.\nEnter current savings and months to reach the target.\nPress Run to see target fund and monthly saving needed.",
+  "html": "<label for=\"expense\">Monthly expenses (₹)</label>\n<input id=\"expense\" type=\"number\" min=\"1\" step=\"any\" value=\"40000\">\n<label for=\"months\">Months of cover wanted</label>\n<input id=\"months\" type=\"number\" min=\"1\" step=\"1\" value=\"6\">\n<label for=\"saved\">Already saved (₹)</label>\n<input id=\"saved\" type=\"number\" min=\"0\" step=\"any\" value=\"50000\">\n<label for=\"reach\">Reach target in (months)</label>\n<input id=\"reach\" type=\"number\" min=\"1\" step=\"1\" value=\"12\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var exp=Number($('expense').value), months=Number($('months').value), saved=Number($('saved').value), reach=Number($('reach').value);\n  if(!(exp>0)||!(months>=1)||!(saved>=0)||!(reach>=1)){msg('Check expenses, months, savings and time.',true);return;}\n  var target=exp*months;\n  var gap=Math.max(0,target-saved);\n  var fmt=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};\n  stats($('out'),[\n    ['Target emergency fund', fmt(target)],\n    ['Already saved', fmt(saved)+' ('+Math.min(100,saved/target*100).toFixed(0)+'%)'],\n    ['Still needed', fmt(gap)],\n    ['Save per month', fmt(gap/reach)],\n    ['Save per week', fmt(gap/reach*12/52)]\n  ]);\n  msg(gap<=0 ? 'Target reached. Keep it in a safe, easy-to-access place.' : 'Many people aim for 3 to 6 months of expenses; more if income is irregular.');\n});"
+}

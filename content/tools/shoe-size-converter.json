@@ -1,0 +1,14 @@
+{
+  "title": "Shoe Size Converter",
+  "icon": "👟",
+  "description": "Convert shoe sizes between UK, US, EU and India sizes for men and women.",
+  "category": "Utility Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Choose men or women.\nChoose the size system you know (UK, US, EU or India) and enter the size.\nPress Convert to see the size in the other systems and the approximate foot length.",
+  "html": "<label for=\"gender\">For</label>\n<select id=\"gender\">\n<option value=\"men\" selected>Men</option>\n<option value=\"women\">Women</option>\n</select>\n<label for=\"system\">Size system you know</label>\n<select id=\"system\">\n<option value=\"uk\" selected>UK</option>\n<option value=\"us\">US</option>\n<option value=\"eu\">EU (Europe)</option>\n<option value=\"india\">India</option>\n</select>\n<label for=\"size\">Size</label>\n<input id=\"size\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"8\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Convert</button></div>",
+  "css": "",
+  "js": "function roundHalf(x){return Math.round(x*2)/2;}\nfunction showSize(x){var r=roundHalf(x);return (r%1===0)?String(r):r.toFixed(1);}\nrun('go',function(){\nvar gender=$('gender').value;\nvar system=$('system').value;\nvar size=Number($('size').value);\nif(!isFinite(size)||size<=0)throw Error('Enter a shoe size, for example 8 or 42.');\nvar uk;\nif(system==='uk'||system==='india'){uk=size;}\nelse if(system==='us'){uk=(gender==='men')?size-0.5:size-2;}\nelse{uk=(gender==='men')?7+(size-40.5)/1.25:5+(size-38)/1.25;}\nif(uk<1||uk>16)throw Error('That size looks out of range. Check the size and system.');\nvar us=(gender==='men')?uk+0.5:uk+2;\nvar eu=(gender==='men')?40.5+1.25*(uk-7):38+1.25*(uk-5);\nvar cm=(roundHalf(uk)+23)*0.846;\nstats($('out'),[\n['UK size',showSize(uk)],\n['US size ('+gender+')',showSize(us)],\n['EU size',showSize(eu)],\n['India size',showSize(uk)],\n['Approx. foot length',cm.toFixed(1)+' cm']\n]);\nmsg('Approximate conversion only. Sizes vary between brands, so check the brand size chart and foot length in cm before buying.');\n});"
+}

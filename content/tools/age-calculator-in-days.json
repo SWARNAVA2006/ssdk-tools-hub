@@ -1,0 +1,14 @@
+{
+  "title": "Age Calculator in Days",
+  "icon": "🎂",
+  "description": "See your exact age in days, weeks, months and years from your birth date.",
+  "category": "Utility Tools",
+  "subcategory": "Date & Time",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Pick your date of birth.\nOptionally pick another date to calculate age on that day.\nPress Run.",
+  "html": "<label for=\"dob\">Date of birth</label>\n<input id=\"dob\" type=\"date\">\n<label for=\"ondate\">Age on date (leave empty for today)</label>\n<input id=\"ondate\" type=\"date\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar dob=$('dob').value; if(!dob) throw Error('Pick your date of birth.');\nvar end=$('ondate').value||new Date().toISOString().slice(0,10);\nfunction p(t){var a=t.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2]);}\nvar days=Math.round((p(end)-p(dob))/86400000);\nif(days<0) throw Error('The date must be after the birth date.');\nvar years=Math.floor(days/365.2425);\nstats($('out'),[['Age in days',days.toLocaleString('en-IN')],['Age in weeks',Math.floor(days/7).toLocaleString('en-IN')+' weeks '+(days%7)+' days'],['Age in months',Math.floor(days/30.4375).toLocaleString('en-IN')],['Approx years',years],['Age in hours',(days*24).toLocaleString('en-IN')]]);\nmsg('Days are counted exactly between the two dates.');\n});"
+}

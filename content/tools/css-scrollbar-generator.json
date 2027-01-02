@@ -1,0 +1,14 @@
+{
+  "title": "CSS Scrollbar Generator",
+  "icon": "↕️",
+  "description": "Style a web page scrollbar with width, thumb and track colours. CSS code ready to copy.",
+  "category": "Developer Tools",
+  "subcategory": "CSS",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Set scrollbar width and colours.\nPress Generate CSS.\nScroll inside the preview box to see it, then copy the code.",
+  "html": "<label for=\"w\">Scrollbar width (px)</label>\n<input id=\"w\" type=\"number\" value=\"10\" min=\"2\" max=\"30\">\n<label for=\"thumb\">Thumb colour (the moving part)</label>\n<input id=\"thumb\" type=\"color\" value=\"#2563eb\">\n<label for=\"track\">Track colour (background)</label>\n<input id=\"track\" type=\"color\" value=\"#e2e8f0\">\n<label for=\"rad\">Corner radius (px)</label>\n<input id=\"rad\" type=\"number\" value=\"8\" min=\"0\" max=\"30\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate CSS</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar w=Number($('w').value),rad=Number($('rad').value);\nif([w,rad].some(isNaN)||w<2||w>30||rad<0||rad>30)throw Error('Width 2-30, radius 0-30.');\nvar thumb=$('thumb').value,track=$('track').value;\nvar css='/* Firefox */\\n* { scrollbar-width: thin; scrollbar-color: '+thumb+' '+track+'; }\\n\\n/* Chrome, Edge, Safari */\\n::-webkit-scrollbar { width: '+w+'px; }\\n::-webkit-scrollbar-track { background: '+track+'; }\\n::-webkit-scrollbar-thumb { background: '+thumb+'; border-radius: '+rad+'px; }';\nstats($('out'),[['Width',w+'px'],['Thumb',thumb],['Track',track]]);\nvar d=document.createElement('div');\nvar lines='';for(var i=1;i<=20;i++)lines+='<p style=\"margin:6px 0\">Scroll line '+i+' - try the scrollbar on the right.</p>';\nd.innerHTML='<style>.ssdk-scroll::-webkit-scrollbar{width:'+w+'px}.ssdk-scroll::-webkit-scrollbar-track{background:'+track+'}.ssdk-scroll::-webkit-scrollbar-thumb{background:'+thumb+';border-radius:'+rad+'px}</style><div class=\"ssdk-scroll\" style=\"height:180px;overflow-y:scroll;border:1px solid #e2e8f0;border-radius:14px;padding:10px 14px\">'+lines+'</div><pre>'+css+'</pre>';\n$('out').appendChild(d);\nmsg('CSS ready to copy.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Random Number Generator",
+  "icon": "🎲",
+  "description": "Generate random numbers in any range, unique or sorted.",
+  "category": "Utility Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Set minimum and maximum numbers.\nChoose how many numbers you want.\nOptionally make them unique or sorted.\nPress Generate, then copy the list.",
+  "html": "<label for=\"minN\">Minimum</label>\n<input id=\"minN\" type=\"number\" step=\"1\" value=\"1\">\n<label for=\"maxN\">Maximum</label>\n<input id=\"maxN\" type=\"number\" step=\"1\" value=\"100\">\n<label for=\"countN\">How many numbers</label>\n<input id=\"countN\" type=\"number\" min=\"1\" max=\"1000\" step=\"1\" value=\"5\">\n<label class=\"chk\"><input id=\"unique\" type=\"checkbox\"> Unique (no repeats)</label>\n<label class=\"chk\"><input id=\"sorted\" type=\"checkbox\"> Sort smallest to largest</label>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate</button><button type=\"button\" id=\"copyBtn\" class=\"btn\">Copy List</button></div>",
+  "css": "",
+  "js": "var result=[];\nrun('go',function(){var min=Number($('minN').value),max=Number($('maxN').value),count=Number($('countN').value);\nif(!isFinite(min)||!isFinite(max))throw Error('Enter minimum and maximum numbers.');\nmin=Math.floor(min);max=Math.floor(max);\nif(max<min)throw Error('Maximum must be equal to or bigger than minimum.');\nif(!isFinite(count)||count<1||count>1000)throw Error('How many must be between 1 and 1000.');\ncount=Math.floor(count);\nvar range=max-min+1;\nif($('unique').checked&&count>range)throw Error('Unique numbers requested ('+count+') are more than the range size ('+range+'). Widen the range or reduce the count.');\nresult=[];\nif($('unique').checked){var pool=[];for(var i=min;i<=max;i++)pool.push(i);\nfor(var j=pool.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=pool[j];pool[j]=pool[k];pool[k]=tmp;}\nresult=pool.slice(0,count);}\nelse{for(var n=0;n<count;n++)result.push(min+Math.floor(Math.random()*range));}\nif($('sorted').checked)result.sort(function(a,b){return a-b;});\nstats($('out'),[['Numbers',result.join(', ')],['Count',String(result.length)],['Range',min+' to '+max]]);\nmsg('Generated '+result.length+' random number(s).');});\n$('copyBtn').addEventListener('click',function(){if(!result.length){msg('Generate numbers first, then copy.',true);return;}\nvar text=result.join(', ');\nif(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg('List copied.');},function(){msg('Copy did not work in this browser.',true);});}\nelse msg('Copy is not supported in this browser.',true);});"
+}

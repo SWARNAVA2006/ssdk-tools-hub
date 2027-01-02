@@ -1,0 +1,14 @@
+{
+  "title": "Bio Generator for Instagram",
+  "icon": "📸",
+  "description": "Create stylish Instagram bio ideas from your name, work and interests.",
+  "category": "Social Media Tools",
+  "subcategory": "Instagram",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter name, work and interests.\nPress Run to get bio options.",
+  "html": "<label for=\"bio-name\">Your name</label>\n<input id=\"bio-name\" type=\"text\" placeholder=\"Swarnava\">\n<label for=\"bio-work\">What do you do?</label>\n<input id=\"bio-work\" type=\"text\" placeholder=\"Content Creator | Kolkata\">\n<label for=\"bio-interest\">Interests (comma separated)</label>\n<input id=\"bio-interest\" type=\"text\" placeholder=\"travel, food, tech\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){\n  var name=$('bio-name').value.trim(),work=$('bio-work').value.trim();\n  if(!name||!work)throw Error('Enter your name and what you do.');\n  var ints=$('bio-interest').value.split(',').map(function(s){return s.trim()}).filter(Boolean).join(' • ');\n  var bios=[\n    '✨ '+name+'\\n💼 '+work+(ints?'\\n❤️ '+ints:'')+'\\n👇 Follow for daily posts',\n    '👋 Hi, I am '+name+'\\n'+work+(ints?'\\n'+ints:'')+'\\n📩 DM for collab',\n    name+' | '+work+(ints?'\\n'+ints:'')+'\\n🚀 New post every day'];\n  stats($('out'),[['Bio option 1',bios[0]],['Bio option 2',bios[1]],['Bio option 3',bios[2]],['Note','Instagram bio limit is 150 characters']]);\n  msg('Pick one and edit. Nothing is uploaded.');\n});"
+}

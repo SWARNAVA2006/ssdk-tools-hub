@@ -1,0 +1,14 @@
+{
+  "title": "Restaurant Bill Splitter",
+  "icon": "🍽️",
+  "description": "Split a restaurant bill with GST and tip between friends.",
+  "category": "Finance Tools",
+  "subcategory": "Bill & Tip",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter bill amount.\nAdd GST and tip percent.\nEnter people.\nPress Run.",
+  "html": "<label for=\"bill\">Bill amount (₹)</label><input id=\"bill\" type=\"number\" min=\"0\" step=\"any\" placeholder=\"2000\"><label for=\"gst\">GST (%)</label><input id=\"gst\" type=\"number\" min=\"0\" max=\"50\" step=\"any\" value=\"5\"><label for=\"tip\">Tip (%)</label><input id=\"tip\" type=\"number\" min=\"0\" max=\"100\" step=\"any\" value=\"10\"><label for=\"people\">People</label><input id=\"people\" type=\"number\" min=\"1\" max=\"100\" value=\"4\"><div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nrun('go',function(){var bill=Number($('bill').value),gst=Number($('gst').value),tip=Number($('tip').value),p=Number($('people').value);if(!(bill>0))throw Error('Enter bill amount above 0.');if(!(gst>=0&&gst<=50))throw Error('GST 0 to 50.');if(!(tip>=0&&tip<=100))throw Error('Tip 0 to 100.');if(!(p>=1&&Math.floor(p)===p))throw Error('People 1 or more.');var g=bill*gst/100,t=(bill+g)*tip/100,total=bill+g+t;stats($('out'),[['Bill',money(bill)],['GST',money(g)],['Tip',money(t)],['Total to pay',money(total)],['Each person pays',money(total/p)]]);msg('Done. Round up per person for easy cash payment.');});"
+}

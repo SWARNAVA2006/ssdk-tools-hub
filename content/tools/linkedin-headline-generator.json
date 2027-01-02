@@ -1,0 +1,14 @@
+{
+  "title": "LinkedIn Headline Generator",
+  "icon": "💼",
+  "description": "Generate professional LinkedIn headline options from your role, skills and goal.",
+  "category": "Social Media Tools",
+  "subcategory": "LinkedIn",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter your job role, top skills and who you help or your goal.\nPress Run to get several headline options.\nLinkedIn headlines can be up to 220 characters.",
+  "html": "<label for=\"role\">Your role / job title</label>\n<input id=\"role\" type=\"text\" placeholder=\"e.g. Web Developer\">\n<label for=\"skills\">Top skills (comma separated)</label>\n<input id=\"skills\" type=\"text\" placeholder=\"e.g. HTML, CSS, JavaScript\">\n<label for=\"goal\">Who you help / your goal (optional)</label>\n<input id=\"goal\" type=\"text\" placeholder=\"e.g. Helping small businesses grow online\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var role = $('role').value.trim();\n  var skills = $('skills').value.trim();\n  var goal = $('goal').value.trim();\n  if (!role) { msg('Enter your role first.', true); return; }\n  var s = skills ? skills.split(',').map(function(x){return x.trim();}).filter(Boolean) : [];\n  var skillText = s.join(' | ');\n  var options = [];\n  options.push(role + (skillText ? ' | ' + skillText : '') + (goal ? ' | ' + goal : ''));\n  options.push(role + (goal ? ' - ' + goal : '') + (s.length ? ' | ' + s.slice(0,3).join(', ') : ''));\n  if (s.length) options.push(s.slice(0,3).join(' • ') + ' | ' + role + (goal ? ' | ' + goal : ''));\n  options.push('Aspiring ' + role + (skillText ? ' | Skilled in ' + s.join(', ') : '') + ' | Open to opportunities');\n  if (goal) options.push(goal + ' | ' + role + (skillText ? ' | ' + skillText : ''));\n  var pairs = options.map(function(o,i){ return ['Option ' + (i+1) + ' (' + o.length + '/220)', o]; });\n  stats($('out'), pairs);\n  msg('Done. Pick one option, then personalise it. Keep it under 220 characters.');\n});"
+}

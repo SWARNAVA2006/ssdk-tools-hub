@@ -1,0 +1,14 @@
+{
+  "title": "Loan Eligibility Calculator",
+  "icon": "🏦",
+  "description": "Estimate how much loan you may be eligible for from your income and existing EMIs.",
+  "category": "Finance Tools",
+  "subcategory": "Loans",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter monthly income, existing EMIs, interest rate and tenure.\nPress Run to see maximum EMI and eligible loan amount.\nEstimate only; banks also check credit score, job and documents.",
+  "html": "<label for=\"income\">Monthly income (₹)</label>\n<input id=\"income\" type=\"number\" min=\"1\" step=\"any\" value=\"60000\">\n<label for=\"existing\">Existing EMIs per month (₹)</label>\n<input id=\"existing\" type=\"number\" min=\"0\" step=\"any\" value=\"5000\">\n<label for=\"rate\">Interest rate per year (%)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"0.1\" value=\"9\">\n<label for=\"years\">Tenure (years)</label>\n<input id=\"years\" type=\"number\" min=\"1\" step=\"1\" value=\"20\">\n<label for=\"foir\">Income allowed for EMIs (%)</label>\n<input id=\"foir\" type=\"number\" min=\"1\" max=\"80\" step=\"1\" value=\"50\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var inc=Number($('income').value), ex=Number($('existing').value), rate=Number($('rate').value), yrs=Number($('years').value), foir=Number($('foir').value);\n  if(!(inc>0)||!(ex>=0)||!(rate>=0)||!(yrs>=1)||!(foir>0&&foir<=80)){msg('Check income, EMIs, rate, tenure and percentage.',true);return;}\n  var maxEmi=Math.max(0, inc*foir/100 - ex);\n  var n=yrs*12, r=rate/1200;\n  var loan=r>0 ? maxEmi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)) : maxEmi*n;\n  var fmt=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};\n  stats($('out'),[\n    ['Maximum new EMI', fmt(maxEmi)],\n    ['Estimated eligible loan', fmt(loan)],\n    ['Tenure', n+' months'],\n    ['Total repayment', fmt(maxEmi*n)],\n    ['Total interest', fmt(Math.max(0,maxEmi*n-loan))]\n  ]);\n  msg(maxEmi<=0 ? 'Existing EMIs already use the allowed income share.' : 'Estimate only. Banks also check credit score, job stability and documents.');\n});"
+}

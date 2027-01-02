@@ -1,0 +1,14 @@
+{
+  "title": "Gradient Angle Visualizer",
+  "icon": "🌈",
+  "description": "See how gradient angle changes direction and copy the CSS linear-gradient code.",
+  "category": "Color Tools",
+  "subcategory": "Gradients",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Pick two colours and an angle 0-360.\nPress Run to preview.\nCopy the CSS code.",
+  "html": "<label for=\"c1\">First colour</label>\n<input id=\"c1\" type=\"color\" value=\"#7c3aed\">\n<label for=\"c2\">Second colour</label>\n<input id=\"c2\" type=\"color\" value=\"#06b6d4\">\n<label for=\"ang\">Angle (0-360 degrees)</label>\n<input id=\"ang\" type=\"number\" value=\"135\" min=\"0\" max=\"360\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Show Gradient</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar a=parseFloat($('ang').value);\nif(isNaN(a)||a<0||a>360)throw Error('Angle must be 0 to 360.');\nvar css='linear-gradient('+a+'deg, '+$('c1').value+', '+$('c2').value+')';\nvar names={0:'to top',45:'to top right',90:'to right',135:'to bottom right',180:'to bottom',225:'to bottom left',270:'to left',315:'to top left',360:'to top'};\nstats($('out'),[['CSS','background: '+css+';'],['Angle',a+' degrees'],['Direction',names[a]||'custom angle']]);\nvar d=document.createElement('div');d.style.cssText='height:140px;border-radius:14px;margin-top:12px;border:1px solid #ddd;background:'+css;$('out').appendChild(d);\nmsg('0deg = up, 90deg = right, 180deg = down, 270deg = left.');\n});"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "ROI Calculator",
+  "icon": "📊",
+  "description": "Calculate return on investment and the annualised return.",
+  "category": "Finance Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Enter the amount invested.\nEnter the amount returned or current value.\nEnter the number of years (optional for annualised return).\nPress Calculate to see ROI, profit and annualised return.",
+  "html": "<label for=\"invested\">Amount invested (₹)</label>\n<input id=\"invested\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"100000\">\n<label for=\"returned\">Amount returned / current value (₹)</label>\n<input id=\"returned\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"150000\">\n<label for=\"years\">Time period (years)</label>\n<input id=\"years\" type=\"number\" min=\"0\" step=\"any\" inputmode=\"decimal\" placeholder=\"3\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Calculate</button></div>",
+  "css": "",
+  "js": "function money(n){return '\\u20B9'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}\nfunction pct(n){return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}\nfunction num(id,label,min){var t=$(id).value.trim();var v=Number(t);if(t===''||!isFinite(v)||v<min)throw Error('Enter a valid '+label+(min>0?' above 0.':'.'));return v;}\nrun('go', function () {\n  var invested = num('invested','amount invested',0.000001);\n  var returned = num('returned','amount returned',0);\n  var years = num('years','time period in years',0.000001);\n  if (years > 200) throw Error('Enter a time period of 200 years or less.');\n  var profit = returned - invested;\n  var roi = profit / invested * 100;\n  var annualised = (Math.pow(returned / invested, 1 / years) - 1) * 100;\n  stats($('out'), [\n    ['ROI (total)', pct(roi)],\n    ['Profit / loss', money(profit)],\n    ['Annualised return (per year)', pct(annualised)],\n    ['Final value', money(returned)]\n  ]);\n  msg(profit < 0 ? 'This investment lost money over the period. Past return does not guarantee future return; this is a calculation only, not financial advice.' : 'Done. Annualised return spreads the total gain evenly across the years. Past return does not guarantee future return; this is a calculation only, not financial advice.', profit < 0);\n});"
+}

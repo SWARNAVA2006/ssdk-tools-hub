@@ -1,0 +1,14 @@
+{
+  "title": "EMI Prepayment Calculator",
+  "icon": "🏦",
+  "description": "See how much interest and time you save by prepaying part of your loan.",
+  "category": "Finance Tools",
+  "subcategory": "Loans",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter loan amount, interest rate and tenure.\nEnter extra prepayment amount and after how many months you will pay it.\nPress Run to see interest saved and new tenure. Estimate only; check prepayment charges with your lender.",
+  "html": "<label for=\"principal\">Loan amount (₹)</label>\n<input id=\"principal\" type=\"number\" min=\"1\" step=\"any\" value=\"1000000\">\n<label for=\"rate\">Interest rate per year (%)</label>\n<input id=\"rate\" type=\"number\" min=\"0\" step=\"0.1\" value=\"9\">\n<label for=\"months\">Tenure (months)</label>\n<input id=\"months\" type=\"number\" min=\"1\" step=\"1\" value=\"120\">\n<label for=\"prepay\">Prepayment amount (₹)</label>\n<input id=\"prepay\" type=\"number\" min=\"0\" step=\"any\" value=\"100000\">\n<label for=\"after\">Prepay after (months)</label>\n<input id=\"after\" type=\"number\" min=\"0\" step=\"1\" value=\"12\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go', function () {\n  var P = Number($('principal').value), rate = Number($('rate').value), n = Number($('months').value);\n  var pre = Number($('prepay').value), after = Number($('after').value);\n  if (!(P > 0) || !(rate >= 0) || !(n >= 1) || !(pre >= 0) || !(after >= 0 && after < n)) { msg('Check loan amount, rate, tenure, prepayment and timing.', true); return; }\n  var r = rate / 1200;\n  var emi = r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;\n  var bal = P, interestOld = 0, i;\n  for (i = 0; i < n; i++) { var it = bal * r; interestOld += it; bal = bal + it - emi; }\n  bal = P; var interestNew = 0, monthsNew = 0;\n  while (bal > 0.01 && monthsNew < 1200) {\n    var it2 = bal * r; interestNew += it2; bal = bal + it2 - emi; monthsNew++;\n    if (monthsNew === after) bal -= pre;\n    if (bal < 0) bal = 0;\n  }\n  var fmt = function (x) { return '₹' + Math.round(x).toLocaleString('en-IN'); };\n  stats($('out'), [\n    ['Monthly EMI', fmt(emi)],\n    ['Interest without prepayment', fmt(interestOld)],\n    ['Interest with prepayment', fmt(interestNew)],\n    ['Interest saved', fmt(Math.max(0, interestOld - interestNew))],\n    ['New tenure', monthsNew + ' months (was ' + n + ')'],\n    ['Time saved', Math.max(0, n - monthsNew) + ' months']\n  ]);\n  msg('Estimate only. Some lenders charge prepayment fees; EMI kept same, tenure reduced.');\n});"
+}

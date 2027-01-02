@@ -1,0 +1,14 @@
+{
+  "title": "JSON Validator",
+  "icon": "✅",
+  "description": "Check if JSON is valid, see the error position, and view formatted output.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Paste your JSON.\nPress Validate JSON.\nIf valid, you get formatted output. If not, you see where the error is.",
+  "html": "<label for=\"textIn\">Your JSON</label>\n<textarea id=\"textIn\" rows=\"9\" placeholder=\"{&quot;name&quot;: &quot;SSDK&quot;, &quot;tools&quot;: 267}\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Validate JSON</button><button type=\"button\" id=\"copyBtn\" class=\"btn\">Copy Formatted</button></div>\n<label for=\"resultOut\">Formatted JSON</label>\n<textarea id=\"resultOut\" rows=\"9\" readonly placeholder=\"Formatted JSON will appear here\"></textarea>",
+  "css": "",
+  "js": "function copyText(text,label){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msg(label+' copied.');},function(){msg('Copy did not work in this browser.',true);});}else msg('Copy is not supported in this browser.',true);}\nrun('go',function(){var text=$('textIn').value;if(!text.trim())throw Error('Paste your JSON first.');\ntry{var data=JSON.parse(text);var pretty=JSON.stringify(data,null,2);$('resultOut').value=pretty;\nvar type=Array.isArray(data)?'Array ('+data.length+' items)':typeof data;\nstats($('out'),[['Valid','Yes'],['Type',type],['Characters',String(text.length)],['Lines',String(pretty.split('\\n').length)]]);msg('Valid JSON.');}\ncatch(e){$('resultOut').value='';var m=/position (\\d+)/.exec(e.message);var pos=m?+m[1]:null;var line='-',col='-';\nif(pos!==null){var before=text.slice(0,pos);line=String(before.split('\\n').length);col=String(pos-before.lastIndexOf('\\n'));}\nstats($('out'),[['Valid','No'],['Error line',line],['Error column',col]]);\nthrow Error('Invalid JSON: '+e.message);}});\n$('copyBtn').addEventListener('click',function(){if(!$('resultOut').value){msg('Validate first, then copy.',true);return;}copyText($('resultOut').value,'Formatted JSON');});"
+}

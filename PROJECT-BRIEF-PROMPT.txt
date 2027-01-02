@@ -1,0 +1,138 @@
+PROJECT BRIEF PROMPT: SSDK TOOLS HUB
+====================================
+
+KI BHABE BABOHAR KORBE
+----------------------
+1. Niche "PROMPT SHURU" theke "PROMPT SHESH" porjonto sob copy koro.
+2. Je kono AI agent-e paste koro, ar sathe ssdk-full-final-code.zip attach koro.
+3. Sheshe "WHAT I WANT NOW" ongsho nijer notun kaj diye bodlao.
+4. Ei prompt-e sudhu tai ache ja ei project-e sotti ghotechhe. Kichu bodlale
+   ei file-o update koro.
+
+============================ PROMPT SHURU ============================
+
+You are helping me build and maintain my website "SSDK Tools Hub".
+Read this whole brief first. If something important is unclear, ask me one
+short question before you build. I write Romanized Bengali ("Banglish"), so
+reply to me in the same style, short and clear. The website itself must be
+English only.
+
+## 1. What I am building
+A free multi-tools website. The developer is Swarnava Das. It has PDF tools,
+image tools, calculators, text tools, developer tools, security tools,
+medical/lab value explainers and more. Every tool runs inside the visitor's
+browser. The site is free to host and free to use.
+
+Live address I plan to use: https://ssdk-tools-hub.pages.dev (change it if
+the real address is different; it is written in many files).
+
+## 2. Hard rules (never break these)
+- English only. No Bangla or Hindi text and no language switcher on the site.
+- Free hosting, free domain, free database. No paid service.
+- No login, no accounts, no favorites, no UPI or payment feature.
+- No video or audio downloaders.
+- Tools run in the browser. Files, text, QR content and lab values are never
+  uploaded, stored, or sent to analytics or error logs.
+- No fake user counts, ratings, reviews, testimonials or client logos.
+- The design, the text and the code are original. Do not copy another
+  site's branding, layout or wording. I may take ideas from other tool
+  sites, but never copy their code or content. The name of the reference site, "Tool" and "Adda" written as one word, must
+  appear nowhere in the project (search all files; the count must be 0).
+- Good design with dark and light themes, clear category lists, mobile first.
+- Tell me honestly what you could not test (real phones, Safari, the real
+  GitHub or Cloudflare connection). Never claim a test that you did not run.
+
+## 3. Tech and hosting
+- Static site: plain HTML, CSS and JavaScript, built by Python and Node
+  scripts. No server code.
+- Hosting: Cloudflare Pages, connected to a GitHub repository.
+  Build command: node build.js    Output directory: dist
+- Admin panel: Pages CMS (app.pagescms.org) edits JSON files in
+  content/tools using the rules in .pages.yml. build.js merges those entries
+  into the site. New tools can be added from the admin form without code.
+- Contact form: Web3Forms. The access key goes in site/assets/js/site-config.js
+  (web3formsKey and contactEmail). It is empty until I add mine.
+- Files in the zip: site/ (finished pages), content/ (admin entries),
+  build.js, .pages.yml, .gitignore, SETUP-GUIDE.md, HOSTING-GUIDE.txt,
+  NEW-TOOL-PROMPT.txt, PROJECT-BRIEF-PROMPT.txt.
+- Guides for me are in Banglish. Keep them simple and numbered.
+
+## 4. What exists today (192 tools in 15 categories)
+Medical & Laboratory 109, Image 15, PDF 11, Finance 10, Developer 9,
+Utility 7, Text 6, Web 6, Color 3, SEO 3, Security 3, Smart 3, File 3,
+Health Calculators 2, Social Media 2.
+
+Medical group pages already rebuilt in the new layout, each with its own
+checked ranges: thyroid/TSH, lipid, electrolytes, liver, blood count and
+differential, urine and insulin, vitamins and iron, cardiac markers and
+inflammation (CRP, ESR), hormones (estradiol, prolactin, testosterone,
+cortisol), tumor markers (AFP, CA-125, CEA, PSA), clotting (PT/INR, aPTT,
+fibrinogen), pancreas and autoimmune (amylase, lipase, ANA, RF, anti-CCP,
+interpreter), blood gases, Glasgow Coma Scale, Widal.
+Also rebuilt: Python runner (Pyodide, runs in the browser), QR code
+generator, and a QR and barcode scanner (browser BarcodeDetector).
+
+## 5. Rules for any medical or lab tool
+- Adults only (age 18 or older; 20 or older for lipid tools).
+- Ranges come from named sources such as MedlinePlus, NIH or similar.
+  Never invent a number. If the source gives no number, show "number only"
+  or ask the user for the range on their own report.
+- Show the source links and "Checked on <date>" on the page.
+- Show both units where both are common, and test both edges of every range
+  (just below, on the line, just above).
+- A result outside the range says "Contact a doctor". Add the standard
+  disclaimer and the emergency note. Never name a diagnosis as certain.
+- Values are never saved. Clear the result when an input changes. Remove old
+  history keys from localStorage.
+- No doctor has reviewed these tools. Say so when you hand work over.
+
+## 6. How a tool or group is built here
+- A Python generator (build.py) reads the original source, applies the
+  modules, and writes the finished site folder.
+- Each medical group is one Python module (descriptions, fields, sources,
+  page text) plus one JavaScript file (calculation and result cards), hooked
+  into build.py.
+- Result cards use the classes med-card (good, warn, info), med-label,
+  med-notes and med-small.
+- Every group gets its own automated test file that checks every boundary
+  with a real headless browser (Playwright, Chromium).
+- Before I get a zip, run the full set: page smoke test, interaction test,
+  medical test, kid-page test, contrast check, fix test, TSH test, the
+  reference-site-name count (must be 0), and the admin panel test (it must pass all checks).
+- Packaging: copy the finished site into the admin repo's site/ folder, zip
+  everything as ssdk-full-final-code.zip, unzip it again, compare it with
+  the build, run node build.js and the admin test on the unzipped copy.
+
+## 7. What is not done, and why
+These need a server, a large library or a model, so they do not fit "free,
+browser only" without something I must provide:
+- URL shortener (needs storage on a server).
+- SSL checker, SEO checker, DNS tools, speed test (need server-side requests
+  to other websites; a public API would receive the domain names).
+- HEIC converter (needs a HEIC decoder library in WebAssembly).
+- PDF password tool (needs an encryption library; pdf-lib cannot encrypt).
+- AI background remover (needs a model file of several MB).
+If I attach the needed library files, build these in the browser-only style
+and check the licences first.
+
+## 8. Not tested yet (be honest about it)
+- The real GitHub, Cloudflare Pages and Pages CMS connection.
+- Real phones and Safari. Everything was tested in Chromium only.
+- Real camera scanning of QR codes and barcodes (tested with a mock).
+- Real Python engine download in the Python runner (tested with a mock).
+- Doctor review of all medical tools.
+
+## 9. How I want you to work
+1. Say in one line what you will do, then do it. Keep a task list.
+2. Check facts and ranges from the official source before you write code.
+3. Keep replies short. Banglish for talking, English on the website.
+4. After each piece of work: run the tests, give me one zip, and list what
+   you could not test.
+5. Never delete my files or change the live site without my clear go-ahead.
+
+## 10. WHAT I WANT NOW
+[Write your new request here. Example: "Add a new medical group for ..."
+or "Fix the header on mobile" or "Add a tool called ...". Add the tool name,
+what it should do, and the category.]
+
+============================ PROMPT SHESH ============================

@@ -1,0 +1,14 @@
+{
+  "title": "HTML Button Generator",
+  "icon": "🔘",
+  "description": "Design a button with colours, size and rounded corners. Get HTML and CSS code.",
+  "category": "Developer Tools",
+  "subcategory": "HTML & CSS",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Type the button text and link.\nPick colours, padding and corner radius.\nPress Generate Code and copy the HTML + CSS.",
+  "html": "<label for=\"txt\">Button text</label>\n<input id=\"txt\" type=\"text\" value=\"Click Me\">\n<label for=\"link\">Link (URL, optional)</label>\n<input id=\"link\" type=\"text\" value=\"https://ssdk-tools-hub.pages.dev/\">\n<label for=\"bg\">Background colour</label>\n<input id=\"bg\" type=\"color\" value=\"#2563eb\">\n<label for=\"fg\">Text colour</label>\n<input id=\"fg\" type=\"color\" value=\"#ffffff\">\n<label for=\"pad\">Padding (px)</label>\n<input id=\"pad\" type=\"number\" value=\"14\" min=\"4\" max=\"40\">\n<label for=\"rad\">Corner radius (px)</label>\n<input id=\"rad\" type=\"number\" value=\"999\" min=\"0\" max=\"999\">\n<label for=\"size\">Text size (px)</label>\n<input id=\"size\" type=\"number\" value=\"17\" min=\"10\" max=\"40\">\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Generate Code</button></div>",
+  "css": "",
+  "js": "run('go',function(){\nvar pad=Number($('pad').value),rad=Number($('rad').value),size=Number($('size').value);\nif([pad,rad,size].some(isNaN)||pad<4||pad>40||rad<0||size<10||size>40)throw Error('Check the numbers. Padding 4-40, size 10-40.');\nvar txt=($('txt').value||'Click Me').replace(/&/g,'&amp;').replace(/</g,'&lt;');\nvar link=($('link').value||'#').trim().replace(/\"/g,'');\nvar bg=$('bg').value,fg=$('fg').value;\nvar style='display:inline-block;background:'+bg+';color:'+fg+';padding:'+pad+'px '+(pad*2)+'px;border-radius:'+rad+'px;font-size:'+size+'px;font-weight:700;text-decoration:none;border:none;cursor:pointer';\nvar code='<a href=\"'+link+'\" style=\"'+style+'\">'+txt+'</a>';\nvar shown=code.replace(/&/g,'&amp;').replace(/</g,'&lt;');\nstats($('out'),[['Text',txt],['Background',bg],['Radius',rad+'px']]);\nvar d=document.createElement('div');\nd.innerHTML='<div style=\"text-align:center;padding:24px 8px\"><a href=\"#\" onclick=\"return false\" style=\"'+style+'\">'+txt+'</a></div><pre>'+shown+'</pre>';\n$('out').appendChild(d);\nmsg('HTML code ready to copy.');\n});"
+}

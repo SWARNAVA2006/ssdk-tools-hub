@@ -1,0 +1,14 @@
+{
+  "category": "Health Calculators",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "css": "",
+  "title": "Calorie Deficit Calculator",
+  "icon": "🔥",
+  "description": "Estimate a daily calorie target from your maintenance calories and a chosen deficit. General information only.",
+  "subcategory": "Weight",
+  "howto": "Adults only. Enter your maintenance calories (TDEE) if you know it, for example from a TDEE calculator.\nChoose a daily deficit and how many weeks you want to estimate.\nPress Run to see the target intake and a rough weight-change estimate.\nThis is general information, not medical or diet advice. Very low intakes can be unsafe; talk to a doctor or dietitian before dieting. Checked on 31 December 2026.",
+  "html": "<label for=\"maint\">Maintenance calories per day (kcal)</label>\n<input id=\"maint\" type=\"number\" min=\"800\" max=\"6000\" placeholder=\"e.g. 2200\">\n<label for=\"deficit\">Daily deficit (kcal)</label>\n<select id=\"deficit\"><option value=\"250\">250 kcal (gentle)</option><option value=\"500\" selected>500 kcal (moderate)</option><option value=\"750\">750 kcal (large)</option></select>\n<label for=\"weeks\">Weeks to estimate</label>\n<input id=\"weeks\" type=\"number\" min=\"1\" max=\"52\" value=\"12\">\n<div class=\"row\"><button id=\"go\" class=\"btn\">Run</button></div>\n<p class=\"hint\">Adults only. General information only, not medical advice. Estimates use roughly 7,700 kcal per kg and real results vary. Contact a doctor or dietitian for a personal plan.</p>",
+  "js": "run('go', function () {\n  var m = parseFloat($('maint').value), def = parseFloat($('deficit').value), wk = parseFloat($('weeks').value);\n  if (isNaN(m) || m < 800 || m > 6000) { msg('Enter maintenance calories between 800 and 6000 kcal.', true); return; }\n  if (isNaN(wk) || wk < 1 || wk > 52) { msg('Enter weeks between 1 and 52.', true); return; }\n  var target = m - def;\n  var perWeek = def * 7 / 7700;\n  var rows = [\n    ['Target intake', Math.round(target) + ' kcal per day'],\n    ['Estimated change per week', 'about ' + perWeek.toFixed(2) + ' kg'],\n    ['Estimated change in ' + wk + ' weeks', 'about ' + (perWeek * wk).toFixed(1) + ' kg']\n  ];\n  if (target < 1200) rows.push(['Warning', 'This target is very low. Do not follow it without a doctor or dietitian.']);\n  stats($('out'), rows);\n  msg('General information only, not medical advice. Real weight change varies with activity, water and metabolism. Contact a doctor if you feel unwell.');\n});"
+}

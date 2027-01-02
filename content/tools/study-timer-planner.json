@@ -1,0 +1,14 @@
+{
+  "title": "Study Timer Planner",
+  "icon": "⏱️",
+  "description": "Plan study and break sessions for your available time.",
+  "category": "Utility Tools",
+  "subcategory": "Study",
+  "show_home": false,
+  "home_order": 0,
+  "hidden": false,
+  "howto": "Enter total study time available.\nChoose focus and break length.\nPress Run to see session plan.",
+  "html": "<label for=\"total\">Total time available (minutes)</label><input id=\"total\" type=\"number\" min=\"10\" value=\"180\">\n<label for=\"focus\">Focus session (minutes)</label><select id=\"focus\"><option>25</option><option selected>50</option><option>90</option></select>\n<label for=\"brk\">Break (minutes)</label><select id=\"brk\"><option>5</option><option selected>10</option><option>15</option></select>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Run</button></div>",
+  "css": "",
+  "js": "run('go',function(){var t=Number($('total').value),f=Number($('focus').value),b=Number($('brk').value);\nif(!t||t<10)throw Error('Enter total time, at least 10 minutes.');\nvar sessions=Math.floor((t+b)/(f+b));if(sessions<1)sessions=1;\nvar study=Math.min(t,sessions*f),breaks=Math.max(0,(sessions-1)*b);\nstats($('out'),[['Focus sessions',sessions],['Study time',study+' minutes'],['Break time',breaks+' minutes'],['Plan',sessions+' x '+f+' min focus + '+b+' min break']]);\nmsg('Done. Take breaks away from the screen.');});"
+}

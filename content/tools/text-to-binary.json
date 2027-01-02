@@ -1,0 +1,14 @@
+{
+  "title": "Text to Binary Converter",
+  "icon": "0️⃣",
+  "description": "Convert text to 8-bit binary code using UTF-8 bytes.",
+  "category": "Developer Tools",
+  "subcategory": "",
+  "show_home": false,
+  "home_order": null,
+  "hidden": false,
+  "howto": "Type or paste your text.\nPress Convert to Binary.\nEach UTF-8 byte becomes one 8-bit binary group, separated by spaces.\nEnglish letters use 1 byte each. Hindi, Bengali and emoji use more bytes.\nUse Binary to Text to convert it back.",
+  "html": "<label for=\"inText\">Your text</label>\n<textarea id=\"inText\" rows=\"5\" placeholder=\"Example: Hi\"></textarea>\n<div class=\"row\"><button type=\"button\" id=\"go\" class=\"btn\">Convert to Binary</button><button type=\"button\" id=\"copyBtn\" class=\"btn alt\">Copy Result</button></div>\n<label for=\"outText\">Binary code</label>\n<textarea id=\"outText\" rows=\"7\" readonly placeholder=\"Binary will appear here\"></textarea>",
+  "css": "",
+  "js": "\nfunction copyOut(id){var v=$(id).value;if(!v){msg('Nothing to copy yet. Run the tool first.',true);return;}\nif(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){msg('Copied to clipboard.');},function(){$(id).select();msg('Press Ctrl+C to copy.');});}\nelse{$(id).select();msg('Press Ctrl+C to copy.');}}\n\nfunction textToBinary(s){var bytes=new TextEncoder().encode(s);var parts=[];\nfor(var i=0;i<bytes.length;i++)parts.push(bytes[i].toString(2).padStart(8,'0'));\nreturn {binary:parts.join(' '),bytes:bytes.length};}\nrun('go',function(){var s=$('inText').value;if(!s)throw Error('Type some text first.');\nvar r=textToBinary(s);$('outText').value=r.binary;\nstats($('out'),[['Characters',s.length],['UTF-8 bytes',r.bytes],['Bits',r.bytes*8]]);\nmsg('Converted. Each group of 8 bits is one byte.');});\n$('copyBtn').addEventListener('click',function(){copyOut('outText');});\n"
+}
